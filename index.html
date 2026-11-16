@@ -162,6 +162,11 @@
     margin-bottom: clamp(1rem, 2vh, 2rem);
     font-weight: 500;
     text-align: center;
+    /* nombres de ponente largos: una sola línea con puntos suspensivos */
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* ── DISPLAY PRINCIPAL ──────────────────────────────── */
@@ -2525,12 +2530,13 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       'sess-btn-export-all':  '⬇ Backup',
       'sess-switcher-label':  'Cambiar de sesión',
       'sess-no-speakers':     'Sin ponentes. Añade el primero.',
-      'sess-load-tip':        'Click para cargar tiempo',
+      'sess-load-tip':        'Doble click para cargar tiempo',
       'sess-btn-publicar':    '⬆ Publicar',
       'sc-escenario':         'vista escenario',
       'sc-audience':          'vista audience',
       'sc-help':               'ayuda',
       'undo':                 'Deshacer',
+      'view-blocked':         'No se pudo abrir la ventana. Permite las ventanas emergentes de esta página y vuelve a pulsar.',
     },
     en: {
       'minutes':       'Minutes',
@@ -2599,12 +2605,13 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       'sess-btn-export-all':  '⬇ Backup',
       'sess-switcher-label':  'Switch session',
       'sess-no-speakers':     'No speakers yet. Add the first one.',
-      'sess-load-tip':        'Click to load time',
+      'sess-load-tip':        'Double-click to load time',
       'sess-btn-publicar':    '⬆ Publish',
       'sc-escenario':         'stage view',
       'sc-audience':          'audience view',
       'sc-help':               'help',
       'undo':                 'Undo',
+      'view-blocked':         'Could not open the window. Allow pop-ups for this page and try again.',
     }
   };
 
@@ -2661,6 +2668,8 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   let cleanMode = false;
   let blackoutOn = false;
   let clockInterval = null;
+  let loadedSpeaker  = null; // ponente cuyo tiempo está cargado en el timer (doble clic en la lista); su nombre sustituye a «CUENTA ATRÁS»
+  let pendingSpeaker = null; // ponente elegido con el timer en marcha: se aplica en el siguiente Reset
 
   const display        = document.getElementById('display');
   const displayEdit    = document.getElementById('display-edit');
@@ -2861,8 +2870,19 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       const labelKey = mode === 'countdown' ? 'label-countdown'
                      : mode === 'countup'   ? 'label-countup'
                      : 'label-clock';
-      modeLabel.textContent = t(labelKey);
+      // En cuenta atrás, si hay un ponente cargado desde la lista, se muestra su nombre
+      const speakerName = mode === 'countdown' ? loadedSpeakerName() : '';
+      modeLabel.textContent = speakerName || t(labelKey);
     }
+  }
+
+  // Nombre del ponente cargado, o '' si no hay ninguno (o ya no existe en la sesión activa:
+  // borrado, otra sesión, importación...). Compara por referencia al objeto del ponente.
+  function loadedSpeakerName() {
+    if (!loadedSpeaker) return '';
+    const sess = getActiveSession();
+    if (!sess || !Array.isArray(sess.speakers) || !sess.speakers.includes(loadedSpeaker)) return '';
+    return String(loadedSpeaker.name || '').trim();
   }
 
   function fmtClock() {
@@ -3056,6 +3076,9 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     clearInterval(interval);
     running = false;
     elapsed = 0;
+    // Un ponente elegido con el timer en marcha pasa a ser el cargado al hacer Reset
+    if (pendingSpeaker) { loadedSpeaker = pendingSpeaker; pendingSpeaker = null; }
+    updateModeLabel();
     overtimeBanner.classList.remove('show');
     setStartButtonLabel(false);
     btnStart.classList.add('primary');
@@ -3148,6 +3171,8 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     if (e.code === 'KeyA')  openView('audience');
     if (e.code === 'KeyH')  toggleHelp();
     if (e.code === 'KeyT')  startEditTime();
+    // Escape sale del modo limpio (pantalla completa del timer), igual que la tecla C o el botón
+    if (e.code === 'Escape' && cleanMode) { e.preventDefault(); toggleClean(); }
   });
 
   display.addEventListener('click', startEditTime);
@@ -3262,7 +3287,8 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       <div class="help-section">
         <div class="help-eyebrow">🖥️ Vistas</div>
         <p><strong>Escenario</strong> y <strong>Audience</strong> se abren en ventanas independientes — arrástralas a otra pantalla y pon pantalla completa. El punto junto a cada botón indica si están conectadas y recibiendo datos.</p>
-        <p><strong>Blackout</strong> apaga la pantalla del operador sin detener el timer. <strong>Modo limpio</strong> oculta toda la interfaz salvo el display.</p>
+        <p>Escenario y Audience reciben los datos a través del navegador del operador, así que deben abrirse en el <strong>mismo ordenador y navegador</strong>; no funcionan entre dos equipos distintos. Para un evento, usa la copia local (el <code>index.html</code> descargado) y permite las ventanas emergentes.</p>
+        <p><strong>Blackout</strong> apaga la pantalla del operador sin detener el timer. <strong>Modo limpio</strong> oculta toda la interfaz salvo el display; se sale con <strong>Esc</strong>, con <strong>C</strong> o con el botón.</p>
       </div>
       <div class="help-section">
         <div class="help-eyebrow">⌨️ Atajos de teclado</div>
@@ -3274,6 +3300,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
           <div class="help-shortcut"><span class="key">T</span> Editar tiempo</div>
           <div class="help-shortcut"><span class="key">B</span> Blackout</div>
           <div class="help-shortcut"><span class="key">C</span> Modo limpio</div>
+          <div class="help-shortcut"><span class="key">Esc</span> Salir del modo limpio</div>
           <div class="help-shortcut"><span class="key">P</span> Sesiones</div>
           <div class="help-shortcut"><span class="key">E</span> Vista Escenario</div>
           <div class="help-shortcut"><span class="key">A</span> Vista Audience</div>
@@ -3307,7 +3334,8 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       <div class="help-section">
         <div class="help-eyebrow">🖥️ Views</div>
         <p><strong>Stage</strong> and <strong>Audience</strong> open in independent windows — drag them to another screen and go fullscreen. The dot next to each button shows whether it's connected and receiving data.</p>
-        <p><strong>Blackout</strong> turns off the operator's screen without stopping the timer. <strong>Clean mode</strong> hides the whole interface except the display.</p>
+        <p>Stage and Audience get their data through the operator's browser, so they must be opened on the <strong>same computer and browser</strong>; they don't work across two different machines. For an event, use the local copy (the downloaded <code>index.html</code>) and allow pop-ups.</p>
+        <p><strong>Blackout</strong> turns off the operator's screen without stopping the timer. <strong>Clean mode</strong> hides the whole interface except the display; exit with <strong>Esc</strong>, <strong>C</strong> or the button.</p>
       </div>
       <div class="help-section">
         <div class="help-eyebrow">⌨️ Keyboard shortcuts</div>
@@ -3319,6 +3347,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
           <div class="help-shortcut"><span class="key">T</span> Edit time</div>
           <div class="help-shortcut"><span class="key">B</span> Blackout</div>
           <div class="help-shortcut"><span class="key">C</span> Clean mode</div>
+          <div class="help-shortcut"><span class="key">Esc</span> Exit clean mode</div>
           <div class="help-shortcut"><span class="key">P</span> Sessions</div>
           <div class="help-shortcut"><span class="key">E</span> Stage view</div>
           <div class="help-shortcut"><span class="key">A</span> Audience view</div>
@@ -3442,8 +3471,16 @@ body:not(.zz) .help-section strong { font-weight: 700; }
           <button class="speaker-del" onclick="deleteSpeaker(${idx},event)" title="${lang==='es'?'Eliminar':'Delete'}">✕</button>
         `;
 
+        // Un clic selecciona (resalta) al ponente; doble clic carga su tiempo en el timer.
+        // El resaltado se cambia in situ, sin re-renderizar, para que el doble clic
+        // llegue a la misma tarjeta en todos los navegadores.
         card.addEventListener('click', (e) => {
-          if (e.target.classList.contains('speaker-del') || e.target.closest('.speaker-del')) return;
+          if (e.target.closest('.speaker-del')) return;
+          selectSpeaker(idx);
+        });
+        card.addEventListener('dblclick', (e) => {
+          if (e.target.closest('.speaker-del')) return;
+          e.preventDefault();
           loadSpeakerTime(idx);
         });
 
@@ -3481,13 +3518,26 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     // Total
     document.getElementById('total-time-display').textContent =
       sess ? totalDuration(sess.speakers) : '00:00';
+
+    // Si el ponente cargado ya no existe (borrado, otra sesión...), vuelve «CUENTA ATRÁS»
+    updateModeLabel();
   }
 
   function escHtml(str) {
     return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  // ── Load speaker time into timer ───────────────────────
+  // ── Select speaker (un clic): solo resalta, no toca el timer ──
+  function selectSpeaker(idx) {
+    const sess = getActiveSession();
+    if (!sess || !sess.speakers[idx]) return;
+    activeSpeakerIdx = idx;
+    document.querySelectorAll('#sessions-list .speaker-card').forEach(c => {
+      c.classList.toggle('active', parseInt(c.dataset.idx) === idx);
+    });
+  }
+
+  // ── Load speaker time into timer (doble clic) ──────────
   function loadSpeakerTime(idx) {
     const sess = getActiveSession();
     if (!sess) return;
@@ -3500,7 +3550,9 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     inputMin.value = sp.min || 0;
     inputSec.value = sp.sec || 0;
 
-    // Reset timer with new time
+    // Reset timer with new time (el reset fija también el nombre sobre el número).
+    // Con el timer en marcha no se pisa la cuenta: queda pendiente hasta el próximo Reset.
+    pendingSpeaker = sp;
     if (!running) resetTimer();
 
     renderSessionsPanel();
@@ -3640,13 +3692,16 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   let pendingUndo = null;
   let undoTimer = null;
 
-  function showUndoToast(message, undoFn) {
+  // Sin undoFn actúa como aviso simple (sin botón «Deshacer»); ms = duración opcional
+  function showUndoToast(message, undoFn, ms) {
     clearTimeout(undoTimer);
-    pendingUndo = undoFn;
+    pendingUndo = undoFn || null;
     document.getElementById('undo-toast-msg').textContent = message;
-    document.getElementById('undo-toast-btn').textContent = t('undo');
+    const undoBtn = document.getElementById('undo-toast-btn');
+    undoBtn.textContent = t('undo');
+    undoBtn.style.display = undoFn ? '' : 'none';
     document.getElementById('undo-toast').classList.add('show');
-    undoTimer = setTimeout(hideUndoToast, 5000);
+    undoTimer = setTimeout(hideUndoToast, ms || 5000);
   }
 
   function hideUndoToast() {
@@ -3929,12 +3984,14 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     if (type === 'escenario') {
       if (escenarioWin && !escenarioWin.closed) { escenarioWin.focus(); return; }
       escenarioWin = window.open(url, 'tatimer_escenario', 'width=1280,height=720');
+      if (!escenarioWin) { showUndoToast(t('view-blocked'), null, 9000); return; }
       const poll = setInterval(() => {
         if (escenarioWin && escenarioWin.closed) { clearInterval(poll); escenarioWin = null; }
       }, 1000);
     } else {
       if (audienceWin && !audienceWin.closed) { audienceWin.focus(); return; }
       audienceWin = window.open(url, 'tatimer_audience', 'width=1280,height=720');
+      if (!audienceWin) { showUndoToast(t('view-blocked'), null, 9000); return; }
       const poll = setInterval(() => {
         if (audienceWin && audienceWin.closed) { clearInterval(poll); audienceWin = null; }
       }, 1000);

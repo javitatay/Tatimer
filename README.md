@@ -105,7 +105,7 @@ Pulsa `H` o el botón `?` de la esquina superior derecha para abrir un panel de 
 
 ## 🖥️ Vistas adicionales
 
-El operador puede abrir dos vistas independientes desde los botones de la esquina inferior derecha o con los atajos de teclado. Cada vista se abre en una ventana nueva que se puede arrastrar a otra pantalla y poner en pantalla completa (`F11`). La comunicación entre ventanas usa `localStorage` y funciona tanto en local (`file://`) como publicado en cualquier servidor.
+El operador puede abrir dos vistas independientes desde los botones de la esquina inferior derecha o con los atajos de teclado. Cada vista se abre en una ventana nueva que se puede arrastrar a otra pantalla y poner en pantalla completa (`F11`). La comunicación entre ventanas usa `localStorage` y funciona tanto en local (`file://`) como publicado en cualquier servidor, **siempre que las tres ventanas estén en el mismo ordenador y navegador**: los datos viajan por el navegador, no por la red, así que no funciona entre dos equipos distintos. Para un evento, usa la copia local y permite las ventanas emergentes (si el navegador las bloquea, Tatimer lo avisa).
 
 Los botones **Escenario** y **Audience** de la interfaz del operador llevan un punto de estado: se pone verde en cuanto la ventana correspondiente está abierta y recibiendo datos, y vuelve a apagarse a los pocos segundos si se cierra o pierde la conexión. Es independiente de cómo se abrió la ventana (botón, atajo o URL directa) y sobrevive a recargar la página del operador.
 
@@ -150,7 +150,7 @@ Se pueden crear y gestionar múltiples sesiones — una por bloque del evento, p
 2. Crea una sesión nueva y ponle nombre.
 3. Añade los ponentes con sus tiempos desde el formulario inferior.
 4. Reordena las tarjetas arrastrando si es necesario.
-5. Durante el evento, haz clic en la tarjeta del ponente activo: el tiempo se carga automáticamente en el timer y hace reset.
+5. Durante el evento, haz doble clic en la tarjeta del ponente: el tiempo se carga automáticamente en el timer, hace reset y su nombre aparece sobre el número, en lugar de «CUENTA ATRÁS». Con un solo clic solo se selecciona (es el que envía el botón Publicar). Si el timer está en marcha, el cambio se aplica en el siguiente Reset.
 6. Pulsa **Publicar** para enviar ese ponente a la vista Audience.
 7. Pulsa `Space` para arrancar.
 
@@ -163,7 +163,7 @@ Se pueden crear y gestionar múltiples sesiones — una por bloque del evento, p
 | *Duplicar* | Copia la sesión activa entera (ponentes incluidos) como plantilla, p. ej. para el día 2 de un congreso |
 | *Nueva* | Crea una sesión vacía |
 | *Eliminar sesión* | Borra la sesión activa con confirmación (deshacer disponible 5 seg) |
-| Tarjeta de ponente | Click para cargar su tiempo en el timer |
+| Tarjeta de ponente | Un clic selecciona; doble clic carga su tiempo y su nombre en el timer |
 | `⠿` (asa de arrastre) | Reordena ponentes por drag & drop |
 | `✕` | Elimina el ponente de la lista (deshacer disponible 5 seg) |
 | Total | Duración acumulada de todos los ponentes de la sesión |
@@ -243,7 +243,7 @@ Backup completo (lo que genera `⬇ Backup`), con varias sesiones dentro:
 | `B` | Blackout |
 | `C` | Modo limpio / vista completa |
 | `P` | Abrir / cerrar panel de sesiones |
-| `Esc` | Cerrar panel de sesiones (si está abierto) |
+| `Esc` | Salir del modo limpio; cerrar panel de sesiones (si está abierto) |
 | `E` | Abrir / enfocar vista Escenario |
 | `A` | Abrir / enfocar vista Audience |
 | `H` | Abrir / cerrar el panel de ayuda |
@@ -526,7 +526,7 @@ Press `H` or the `?` button in the top-right corner to open a help panel inside 
 
 ## 🖥️ Additional views
 
-The operator can open two independent views from the buttons in the bottom-right corner or with keyboard shortcuts. Each view opens in a new window that can be dragged to another screen and put in full screen (`F11`). Communication between windows uses `localStorage` and works both locally (`file://`) and published on any server.
+The operator can open two independent views from the buttons in the bottom-right corner or with keyboard shortcuts. Each view opens in a new window that can be dragged to another screen and put in full screen (`F11`). Communication between windows uses `localStorage` and works both locally (`file://`) and published on any server, **as long as all the windows are on the same computer and browser**: the data travels through the browser, not the network, so it does not work between two different machines. For an event, use the local copy and allow pop-ups (Tatimer warns you if the browser blocks them).
 
 The **Stage** and **Audience** buttons in the operator interface carry a status dot: it turns green as soon as the corresponding window is open and receiving data, and goes off again a few seconds after it is closed or loses the connection. It is independent of how the window was opened (button, shortcut or direct URL) and survives reloading the operator page.
 
@@ -571,7 +571,7 @@ You can create and manage multiple sessions — one per block of the event, for 
 2. Create a new session and give it a name.
 3. Add the speakers with their times from the form at the bottom.
 4. Reorder the cards by dragging if needed.
-5. During the event, click the active speaker's card: the time is loaded into the timer automatically and it resets.
+5. During the event, double-click the speaker's card: the time is loaded into the timer, it resets, and the speaker's name appears above the number in place of "COUNTDOWN". A single click only selects (that is the one the Publish button sends). If the timer is running, the change is applied at the next Reset.
 6. Press **Publish** to send that speaker to the Audience view.
 7. Press `Space` to start.
 
@@ -584,7 +584,7 @@ You can create and manage multiple sessions — one per block of the event, for 
 | *Duplicate* | Copies the entire active session (speakers included) as a template, e.g. for day 2 of a conference |
 | *New* | Creates an empty session |
 | *Delete session* | Deletes the active session with confirmation (undo available for 5 sec) |
-| Speaker card | Click to load their time into the timer |
+| Speaker card | Single click selects; double-click loads their time and name into the timer |
 | `⠿` (drag handle) | Reorders speakers by drag & drop |
 | `✕` | Removes the speaker from the list (undo available for 5 sec) |
 | Total | Accumulated duration of all the speakers in the session |
@@ -664,7 +664,7 @@ Full backup (what `⬇ Backup` generates), with several sessions inside:
 | `B` | Blackout |
 | `C` | Clean mode / full view |
 | `P` | Open / close sessions panel |
-| `Esc` | Close sessions panel (if open) |
+| `Esc` | Exit clean mode; close sessions panel (if open) |
 | `E` | Open / focus Stage view |
 | `A` | Open / focus Audience view |
 | `H` | Open / close the help panel |

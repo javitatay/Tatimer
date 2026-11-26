@@ -1863,6 +1863,19 @@ body:not(.zz) .help-section strong { font-weight: 700; }
 @media (max-width: 500px) {
   #panel-left, #panel-right { border-bottom: 2px dashed var(--border); }
 }
+
+/* ── Móvil (≤500px): que nada se salga ni quede tapado ──
+   La pestaña de Sesiones (fija a la izquierda) tapaba los botones y la
+   barra de vistas de abajo no cabía en la pantalla. */
+@media (max-width: 500px) {
+  body { padding-left: calc(var(--safe-l) + 1.9rem); padding-bottom: 4.5rem; }
+  #top-right, #mode-toggle { flex-wrap: wrap; }
+  #top-right { min-width: 0; max-width: 100%; }
+  #lang-theme-group { align-items: flex-start; }
+  #view-buttons { left: var(--edge-l); justify-content: flex-end; flex-wrap: wrap; gap: 0.3rem; }
+  body:not(.zz) .btn-view { letter-spacing: 0.02em; padding: 0 0.45rem; }
+  #credit { position: static; padding: 0 1rem 1rem; }
+}
 </style>
 </head>
 <body>

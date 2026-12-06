@@ -67,6 +67,7 @@ Está disponible online sin instalación y también funciona descargando `index.
 - ⏳ **Continúa en negativo** al terminar el tiempo, con aviso de tiempo consumido.
 - 💬 **Mensajes al ponente** en pantalla en tiempo real, visibles también en la vista Escenario.
 - 🕐 **Reloj de hora actual** en la vista Escenario, activable desde el operador.
+- 🎯 **Interfaz centrada en el directo** — a la vista solo el número y los controles del show; la configuración va en Ajustes (`G`), el modo en un menú sobre el número y las vistas en **Salidas**.
 - 🧹 **Modo limpio** — solo el contador y la barra de progreso a tamaño máximo.
 - 📐 **Reloj ajustado a la ventana** — el número crece o se reduce con el tamaño de la ventana, sin tapar el panel de alertas.
 - ⚙️ **Pasos de ajuste configurables** — elige cuántos segundos suman y restan los botones `+` y `−` (por defecto +1 min y −30 seg).
@@ -107,7 +108,7 @@ Pulsa `H` o el botón `?` de la esquina superior derecha para abrir un panel de 
 
 ## 🖥️ Vistas adicionales
 
-El operador puede abrir dos vistas independientes desde los botones de la esquina inferior derecha o con los atajos de teclado. Cada vista se abre en una ventana nueva que se puede arrastrar a otra pantalla y poner en pantalla completa (`F11`). La comunicación entre ventanas usa `localStorage` y funciona tanto en local (`file://`) como publicado en cualquier servidor, **siempre que las tres ventanas estén en el mismo ordenador y navegador**: los datos viajan por el navegador, no por la red, así que no funciona entre dos equipos distintos. Para un evento, usa la copia local y permite las ventanas emergentes (si el navegador las bloquea, Tatimer lo avisa).
+El operador puede abrir dos vistas independientes desde el botón **Salidas** de la esquina inferior derecha o con los atajos de teclado. Cada vista se abre en una ventana nueva que se puede arrastrar a otra pantalla y poner en pantalla completa (`F11`). La comunicación entre ventanas usa `localStorage` y funciona tanto en local (`file://`) como publicado en cualquier servidor, **siempre que las tres ventanas estén en el mismo ordenador y navegador**: los datos viajan por el navegador, no por la red, así que no funciona entre dos equipos distintos. Para un evento, usa la copia local y permite las ventanas emergentes (si el navegador las bloquea, Tatimer lo avisa).
 
 Los botones **Escenario** y **Audience** de la interfaz del operador llevan un punto de estado: se pone verde en cuanto la ventana correspondiente está abierta y recibiendo datos, y vuelve a apagarse a los pocos segundos si se cierra o pierde la conexión. Es independiente de cómo se abrió la ventana (botón, atajo o URL directa) y sobrevive a recargar la página del operador.
 
@@ -115,7 +116,7 @@ Los botones **Escenario** y **Audience** de la interfaz del operador llevan un p
 
 Pensada para el **monitor del ponente** en el escenario. Muestra únicamente el timer a pantalla completa con fondo negro, la barra de progreso con los mismos umbrales de color configurados en el operador, el banner de tiempo consumido al pasar de cero, y los mensajes que el operador envía desde la interfaz principal. Se actualiza en tiempo real, tick a tick.
 
-El operador puede activar un **reloj de hora actual** que aparece en la esquina inferior derecha de la vista Escenario, en gris muy tenue para no distraer al ponente. Se activa y desactiva desde el botón con icono de reloj situado junto al botón Escenario en la interfaz del operador.
+El operador puede activar un **reloj de hora actual** que aparece en la esquina inferior derecha de la vista Escenario, en gris muy tenue para no distraer al ponente. Se activa y desactiva desde el botón con icono de reloj del menú **Salidas** en la interfaz del operador.
 
 Si la ventana pierde la señal más de 6 segundos, muestra un indicador de conexión perdida (el operador emite un heartbeat cada 2s incluso parado o en pausa, así que esto solo salta si la ventana realmente se queda sin datos).
 
@@ -208,29 +209,33 @@ Backup completo (lo que genera `⬇ Backup`), con varias sesiones dentro:
 
 ## 🎛️ Controles en pantalla
 
+La pantalla muestra solo lo que se usa durante el show. La configuración está en **Ajustes**.
+
 | Elemento | Ubicación | Función |
 |---|---|---|
 | `☰` / `✕` | Borde izquierdo | Abre / cierra el panel de sesiones |
-| Minutos / Segundos | Panel izquierdo | Configura el tiempo inicial (modo cuenta atrás). Se actualiza en tiempo real al editar. |
-| Hora objetivo | Panel izquierdo | Configura la hora de llegada (modo Hasta hora). Se actualiza en tiempo real al editar. |
-| Cuenta atrás / Hasta hora / Cuenta adelante / Reloj | Panel derecho | Cambia el modo del temporizador |
-| Preaviso (min) | Panel derecho | Minutos restantes para activar el primer aviso. El círculo de color junto a la etiqueta personaliza el tono. |
-| Alerta final (min) | Panel derecho | Minutos restantes para activar el segundo aviso, más cerca del final. El círculo de color junto a la etiqueta personaliza el tono. |
-| Alertas ON / OFF | Panel derecho | Activa o desactiva todas las alertas globalmente |
-| Ajuste (seg) | Panel derecho | Paso en segundos de los botones − y +. Por defecto 30 y 60. Se guarda en el navegador. |
-| ES / EN | Panel derecho | Cambia el idioma de la interfaz |
-| ◐ | Panel derecho | Alterna entre tema oscuro y tema claro |
-| Iniciar / Reanudar | Centro inferior | Arranca o reanuda el contador. Verde mientras no ha arrancado nunca (Iniciar); verde azulado/teal, un tono distinto, en cuanto hay algo que reanudar (Reanudar) — así se distinguen de un vistazo aunque ocupen el mismo botón. |
-| Reset | Centro inferior | Vuelve al estado inicial. En rojo. Pide confirmación si el contador está en marcha o tiene tiempo consumido. |
-| Pausar | Centro inferior | Pausa sin perder el tiempo. Solo visible mientras corre, en ámbar. |
-| −30 seg | Centro inferior | Resta el paso configurado (30 segundos por defecto). Ver «Ajuste (seg)». |
-| +1 min | Centro inferior | Añade el paso configurado (1 minuto por defecto). Ver «Ajuste (seg)». |
-| Blackout | Centro inferior | Cubre la pantalla con negro. El contador sigue corriendo. |
-| 🕐 | Esquina inferior derecha | Activa / desactiva el reloj de hora en la vista Escenario |
-| Escenario | Esquina inferior derecha | Abre / enfoca la vista Escenario |
-| ⚙ | Esquina inferior derecha | Opciones de la vista Escenario — overlay/picture-in-picture (ver [Vistas adicionales](#️-vistas-adicionales)) |
-| Audience | Esquina inferior derecha | Abre / enfoca la vista Audience |
+| Etiqueta de modo (`CUENTA ATRÁS ⌄`) | Encima del número | Abre el menú de modos: Cuenta atrás, Hasta hora, Cuenta adelante y Reloj. En *Hasta hora*, el mismo menú pide la hora objetivo. No se puede cambiar con el contador en marcha. |
+| Número grande | Centro | Clic (o tecla `T`) para escribir el tiempo. Con el contador parado, fija la duración inicial; en marcha, corrige el tiempo restante o transcurrido. |
+| Iniciar / Reanudar | Centro inferior, botón grande | Arranca o reanuda el contador. Verde al iniciar; verde azulado (teal) al reanudar. Mientras corre, ese mismo sitio lo ocupa **Pausar**, en ámbar. |
+| −30 seg / +1 min | A los lados de Iniciar | Restan o suman el paso configurado (30 segundos y 1 minuto por defecto). Se cambia en Ajustes. |
+| Reset | Debajo, más pequeño | Vuelve al estado inicial. Pide confirmación si el contador está en marcha o tiene tiempo consumido. |
+| Blackout | Debajo, más pequeño | Cubre la pantalla con negro. El contador sigue corriendo. |
+| Mensaje / Enviar / Borrar | Centro inferior | Envía un mensaje al ponente. *Borrar* solo aparece cuando hay un mensaje en pantalla. |
+| ⚙ Ajustes | Esquina superior derecha | Abre el cajón de ajustes (también con `G`). |
+| ? | Esquina superior derecha | Abre el panel de ayuda |
+| Salidas | Esquina inferior derecha | Agrupa el reloj de Escenario 🕐, **Escenario**, sus opciones ⚙ y **Audience**. El punto verde se enciende si alguna vista está conectada. |
 | ⊞ | Esquina inferior derecha | Activa / desactiva el modo limpio |
+
+### Ajustes (`G`)
+
+| Ajuste | Función |
+|---|---|
+| Preaviso (min) | Minutos restantes para el primer aviso. El círculo de color personaliza el tono. |
+| Alerta final (min) | Minutos restantes para el segundo aviso, más cerca del final. El círculo de color personaliza el tono. |
+| Ajuste (seg) | Paso en segundos de los botones − y +. Por defecto 30 y 60. Se guarda en el navegador. |
+| Alertas ON / OFF | Activa o desactiva todas las alertas globalmente |
+| Idioma ES / EN | Cambia el idioma de la interfaz |
+| Tema Oscuro / Claro | Alterna entre tema oscuro y claro |
 
 ---
 
@@ -250,12 +255,13 @@ Backup completo (lo que genera `⬇ Backup`), con varias sesiones dentro:
 | `E` | Abrir / enfocar vista Escenario |
 | `A` | Abrir / enfocar vista Audience |
 | `H` | Abrir / cerrar el panel de ayuda |
+| `G` | Abrir / cerrar Ajustes |
 
 ---
 
 ## ⏲️ Modos
 
-**Cuenta atrás** — introduce minutos y segundos antes de empezar. Al llegar a cero el contador continúa en negativo para no interrumpir, y aparece un aviso de tiempo consumido en la parte superior.
+**Cuenta atrás** — toca el número (o pulsa `T`) y escribe la duración antes de empezar. Al llegar a cero el contador continúa en negativo para no interrumpir, y aparece un aviso de tiempo consumido en la parte superior.
 
 **Hasta hora** — introduce una hora fija (HH:MM) y el timer cuenta atrás hasta llegar a ella. Si la hora indicada ya pasó hoy, se asume automáticamente para mañana. Útil para "el show empieza a las 10:00" o "volvemos del descanso a las 17:30". Comparte el resto del comportamiento con cuenta atrás: alertas, barra de progreso, tiempo consumido en negativo.
 
@@ -275,7 +281,7 @@ Los umbrales se pueden ajustar en directo durante el show sin reiniciar el conta
 
 ## 🚦 Alertas de tiempo
 
-Dos umbrales independientes configurables en el panel derecho:
+Dos umbrales independientes configurables en **Ajustes** (`G`):
 
 - **Preaviso** — minutos restantes para activar el primer cambio de color.
 - **Alerta final** — minutos restantes para activar el segundo cambio de color, más cerca del final.
@@ -288,7 +294,7 @@ El toggle **Alertas ON / OFF** debajo de la alerta final desactiva ambas alertas
 
 ## 💬 Mensajes al ponente
 
-El operador escribe en la caja de texto inferior y pulsa `Enter`. El texto aparece en pantalla grande en amarillo tanto en la ventana principal como en la vista Escenario, visible desde el escenario. `Esc` o el botón *Borrar* (en azul, igual que *Enviar*) lo eliminan en ambas pantallas simultáneamente.
+El operador escribe en la caja de texto inferior y pulsa `Enter`. El texto aparece en pantalla grande en amarillo tanto en la ventana principal como en la vista Escenario, visible desde el escenario. `Esc` o el botón *Borrar* (en azul, igual que *Enviar*, y visible solo mientras hay un mensaje) lo eliminan en ambas pantallas simultáneamente.
 
 ---
 
@@ -491,6 +497,7 @@ It is available online with no installation, and it also works by downloading `i
 - ⏳ **Keeps counting into negative time** when the time runs out, with an overtime warning.
 - 💬 **Messages to the speaker** shown on screen in real time, also visible in the Stage view.
 - 🕐 **Current-time clock** in the Stage view, switchable from the operator.
+- 🎯 **Show-focused interface** — only the number and the show controls are on screen; configuration lives in Settings (`G`), the mode in a menu above the number and the views under **Outputs**.
 - 🧹 **Clean mode** — only the counter and the progress bar at maximum size.
 - 📐 **Clock fitted to the window** — the number grows or shrinks with the window size, without covering the alerts panel.
 - ⚙️ **Configurable adjustment steps** — choose how many seconds the `+` and `−` buttons add and subtract (default +1 min and −30 sec).
@@ -531,7 +538,7 @@ Press `H` or the `?` button in the top-right corner to open a help panel inside 
 
 ## 🖥️ Additional views
 
-The operator can open two independent views from the buttons in the bottom-right corner or with keyboard shortcuts. Each view opens in a new window that can be dragged to another screen and put in full screen (`F11`). Communication between windows uses `localStorage` and works both locally (`file://`) and published on any server, **as long as all the windows are on the same computer and browser**: the data travels through the browser, not the network, so it does not work between two different machines. For an event, use the local copy and allow pop-ups (Tatimer warns you if the browser blocks them).
+The operator can open two independent views from the **Outputs** button in the bottom-right corner or with keyboard shortcuts. Each view opens in a new window that can be dragged to another screen and put in full screen (`F11`). Communication between windows uses `localStorage` and works both locally (`file://`) and published on any server, **as long as all the windows are on the same computer and browser**: the data travels through the browser, not the network, so it does not work between two different machines. For an event, use the local copy and allow pop-ups (Tatimer warns you if the browser blocks them).
 
 The **Stage** and **Audience** buttons in the operator interface carry a status dot: it turns green as soon as the corresponding window is open and receiving data, and goes off again a few seconds after it is closed or loses the connection. It is independent of how the window was opened (button, shortcut or direct URL) and survives reloading the operator page.
 
@@ -539,7 +546,7 @@ The **Stage** and **Audience** buttons in the operator interface carry a status 
 
 Designed for the **speaker's monitor** on stage. It shows only the full-screen timer on a black background, the progress bar with the same colour thresholds configured in the operator, the overtime banner once past zero, and the messages the operator sends from the main interface. It updates in real time, tick by tick.
 
-The operator can enable a **current-time clock** that appears in the bottom-right corner of the Stage view, in a very faint grey so as not to distract the speaker. It is switched on and off from the clock-icon button next to the Stage button in the operator interface.
+The operator can enable a **current-time clock** that appears in the bottom-right corner of the Stage view, in a very faint grey so as not to distract the speaker. It is switched on and off from the clock-icon button in the **Outputs** menu of the operator interface.
 
 If the window loses the signal for more than 6 seconds, it shows a connection-lost indicator (the operator emits a heartbeat every 2 s even when stopped or paused, so this only appears if the window really stops receiving data).
 
@@ -632,29 +639,33 @@ Full backup (what `⬇ Backup` generates), with several sessions inside:
 
 ## 🎛️ On-screen controls
 
+The screen shows only what is used during the show. Configuration lives in **Settings**.
+
 | Element | Location | Function |
 |---|---|---|
 | `☰` / `✕` | Left edge | Opens / closes the sessions panel |
-| Minutes / Seconds | Left panel | Sets the initial time (countdown mode). Updates in real time as you edit. |
-| Target time | Left panel | Sets the arrival time (Until time mode). Updates in real time as you edit. |
-| Countdown / Until time / Count up / Clock | Right panel | Changes the timer mode |
-| Early alert (min) | Right panel | Minutes remaining to trigger the first warning. The coloured circle next to the label customises the hue. |
-| Final alert (min) | Right panel | Minutes remaining to trigger the second warning, closer to the end. The coloured circle next to the label customises the hue. |
-| Alerts ON / OFF | Right panel | Enables or disables all alerts globally |
-| Step (sec) | Right panel | Step in seconds for the − and + buttons. Defaults 30 and 60. Saved in the browser. |
-| ES / EN | Right panel | Changes the interface language |
-| ◐ | Right panel | Toggles between dark and light theme |
-| Start / Resume | Bottom centre | Starts or resumes the counter. Green while it has never been started (Start); teal, a different shade, as soon as there is something to resume (Resume) — so they can be told apart at a glance even though they share the same button. |
-| Reset | Bottom centre | Returns to the initial state. In red. Asks for confirmation if the counter is running or has elapsed time. |
-| Pause | Bottom centre | Pauses without losing time. Only visible while running, in amber. |
-| −30 sec | Bottom centre | Subtracts the configured step (30 seconds by default). See “Step (sec)”. |
-| +1 min | Bottom centre | Adds the configured step (1 minute by default). See “Step (sec)”. |
-| Blackout | Bottom centre | Covers the screen with black. The counter keeps running. |
-| 🕐 | Bottom-right corner | Switches the clock on / off in the Stage view |
-| Stage | Bottom-right corner | Opens / focuses the Stage view |
-| ⚙ | Bottom-right corner | Stage view options — overlay/picture-in-picture (see [Additional views](#️-additional-views)) |
-| Audience | Bottom-right corner | Opens / focuses the Audience view |
+| Mode label (`COUNTDOWN ⌄`) | Above the number | Opens the mode menu: Countdown, Until time, Count up and Clock. In *Until time*, the same menu asks for the target time. It cannot be changed while the counter is running. |
+| Large number | Centre | Click (or press `T`) to type the time. With the counter stopped, it sets the initial duration; while running, it corrects the remaining or elapsed time. |
+| Start / Resume | Bottom centre, large button | Starts or resumes the counter. Green to start; teal to resume. While running, the same spot is taken by **Pause**, in amber. |
+| −30 sec / +1 min | On either side of Start | Subtract or add the configured step (30 seconds and 1 minute by default). Changed in Settings. |
+| Reset | Below, smaller | Returns to the initial state. Asks for confirmation if the counter is running or has elapsed time. |
+| Blackout | Below, smaller | Covers the screen with black. The counter keeps running. |
+| Message / Send / Clear | Bottom centre | Sends a message to the speaker. *Clear* only appears when a message is on screen. |
+| ⚙ Settings | Top-right corner | Opens the settings drawer (also with `G`). |
+| ? | Top-right corner | Opens the help panel |
+| Outputs | Bottom-right corner | Groups the Stage clock 🕐, **Stage**, its options ⚙ and **Audience**. The green dot lights up if any view is connected. |
 | ⊞ | Bottom-right corner | Switches clean mode on / off |
+
+### Settings (`G`)
+
+| Setting | Function |
+|---|---|
+| Early alert (min) | Minutes remaining for the first warning. The coloured circle customises the hue. |
+| Final alert (min) | Minutes remaining for the second warning, closer to the end. The coloured circle customises the hue. |
+| Step (sec) | Step in seconds for the − and + buttons. Defaults 30 and 60. Saved in the browser. |
+| Alerts ON / OFF | Enables or disables all alerts globally |
+| Language ES / EN | Changes the interface language |
+| Theme Dark / Light | Toggles between dark and light theme |
 
 ---
 
@@ -674,12 +685,13 @@ Full backup (what `⬇ Backup` generates), with several sessions inside:
 | `E` | Open / focus Stage view |
 | `A` | Open / focus Audience view |
 | `H` | Open / close the help panel |
+| `G` | Open / close Settings |
 
 ---
 
 ## ⏲️ Modes
 
-**Countdown** — enter minutes and seconds before starting. On reaching zero the counter keeps going into negative time so as not to interrupt, and an overtime warning appears at the top.
+**Countdown** — click the number (or press `T`) and type the duration before starting. On reaching zero the counter keeps going into negative time so as not to interrupt, and an overtime warning appears at the top.
 
 **Until time** — enter a fixed time (HH:MM) and the timer counts down until it is reached. If the given time has already passed today, tomorrow is assumed automatically. Useful for "the show starts at 10:00" or "we're back from the break at 17:30". It shares the rest of its behaviour with countdown: alerts, progress bar, overtime in negative.
 
@@ -699,7 +711,7 @@ The thresholds can be adjusted live during the show without restarting the count
 
 ## 🚦 Time alerts
 
-Two independent thresholds configurable in the right panel:
+Two independent thresholds configurable in **Settings** (`G`):
 
 - **Early alert** — minutes remaining to trigger the first colour change.
 - **Final alert** — minutes remaining to trigger the second colour change, closer to the end.
@@ -712,7 +724,7 @@ The **Alerts ON / OFF** toggle below the final alert disables both alerts global
 
 ## 💬 Messages to the speaker
 
-The operator types in the text box at the bottom and presses `Enter`. The text appears in large yellow type both in the main window and in the Stage view, visible from the stage. `Esc` or the *Clear* button (in blue, like *Send*) removes it from both screens simultaneously.
+The operator types in the text box at the bottom and presses `Enter`. The text appears in large yellow type both in the main window and in the Stage view, visible from the stage. `Esc` or the *Clear* button (in blue, like *Send*, and shown only while there is a message) removes it from both screens simultaneously.
 
 ---
 

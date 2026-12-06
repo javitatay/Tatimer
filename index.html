@@ -1885,6 +1885,94 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   body:not(.zz) .mode-btn, body:not(.zz) .sess-btn, body:not(.zz) .btn-view { font-size: 12px; }
   body:not(.zz) #credit, body:not(.zz) #credit a { font-size: 11px; }
 }
+
+/* ══ FASE 1 · Interfaz simplificada ═════════════════════════════════
+   Lo que se usa en directo, a la vista; la configuración, en Ajustes. */
+#panel-left { display: none !important; }
+
+/* Selector de modo (la etiqueta sobre el número) */
+#mode-wrap { position: relative; display: flex; justify-content: center; width: 100%; margin-bottom: clamp(1rem, 2vh, 2rem); }
+body:not(.zz) #mode-label, #mode-label {
+  background: none !important; border: 1px solid transparent !important; box-shadow: none !important;
+  margin: 0; padding: 0.35rem 0.8rem; border-radius: 6px; cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif; color: var(--mid); transform: none !important;
+  width: auto; max-width: 90vw;
+}
+#mode-label::after { content: ''; display: inline-block; width: 0.4em; height: 0.4em; margin-left: 0.7em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.2em) rotate(45deg); opacity: 0.7; }
+#mode-label:hover, #mode-label[aria-expanded="true"] { border-color: var(--border) !important; color: var(--fg); }
+body.running #mode-label { cursor: default; }
+body.running #mode-label::after { display: none; }
+body.running #mode-label:hover { border-color: transparent !important; color: var(--mid); }
+#mode-menu { display: none; position: absolute; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45); z-index: 260; min-width: 15rem; }
+#mode-menu.show { display: block; }
+#mode-menu #mode-toggle { display: flex; flex-direction: column; gap: 0.4rem; }
+#mode-menu .mode-btn { width: 100%; }
+#mode-menu #config-row-target { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--border-subtle); }
+#mode-menu #config-row-target label { display: block; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.35rem; font-weight: 600; }
+#mode-menu #input-target-time { width: 100%; font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; padding: 0.4rem 0.6rem;
+  background: transparent; color: var(--fg); border: 1px solid var(--border); border-radius: 6px; }
+
+/* Barra de control: principal grande, secundarios discretos */
+#controls { flex-direction: column; flex-wrap: nowrap; gap: clamp(0.7rem, 1.4vh, 1.1rem); }
+#controls-main, #controls-secondary { display: flex; align-items: center; justify-content: center; gap: clamp(0.5rem, 1vw, 1rem); }
+#controls #btn-startstop, #controls #btn-pause { min-width: clamp(8.5rem, 14vw, 12rem); font-size: clamp(0.8rem, 1.1vw, 1rem); padding: 0.8rem 1.4rem; }
+#controls .step-btn { min-width: 5.5rem; }
+#controls-secondary button { font-size: 0.62rem; padding: 0.4rem 0.9rem; opacity: 0.75; }
+#controls-secondary button:hover, #controls-secondary button[aria-pressed="true"] { opacity: 1; }
+#controls-secondary { gap: clamp(1.5rem, 3vw, 3rem); }
+body.running #btn-startstop { display: none !important; }
+
+/* El área que abre la edición es el propio número, no toda la fila */
+#display { width: auto; max-width: 100%; }
+
+/* Mensaje: "Borrar" solo cuando hay un mensaje en pantalla */
+body:not(.has-message) #btn-clear-msg { display: none; }
+
+/* Ajustes (G): cajón a la derecha */
+#lang-theme-group { flex-direction: row !important; gap: 0.4rem !important; align-items: center; }
+#btn-settings { display: inline-flex; align-items: center; gap: 0.45rem; }
+#settings-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 92vw); z-index: 290;
+  background: var(--surface); border-left: 1px solid var(--border); padding: 1.2rem 1.2rem calc(1.2rem + var(--safe-b));
+  padding-right: calc(1.2rem + var(--safe-r)); overflow-y: auto; display: flex; flex-direction: column; gap: 1.4rem;
+  transform: translateX(calc(100% + 24px)); visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0.3s; box-shadow: -4px 0 24px rgba(0,0,0,0.4); }
+#settings-panel.open { transform: translateX(0); visibility: visible; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+body:not(.zz) #settings-panel { border-left: 2px solid var(--ink); box-shadow: none; }
+body:not(.zz) #settings-panel.open { box-shadow: -6px 0 0 var(--blue-d); }
+#settings-header { display: flex; align-items: center; justify-content: space-between; }
+#settings-title { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 800; color: var(--fg); }
+#btn-settings-close { width: 2.2rem; height: 2.2rem; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.settings-section { display: flex; flex-direction: column; gap: 0.7rem; }
+.settings-eyebrow { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); font-weight: 700;
+  padding-bottom: 0.4rem; border-bottom: 1px solid var(--border-subtle); }
+#settings-panel #alerts { margin-top: 0; align-items: stretch; opacity: 1; }
+#settings-panel .alert-row { justify-content: space-between; }
+#settings-panel .alert-row label, body:not(.zz) #settings-panel .alert-row label { flex: 1; text-align: left; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; font-size: 0.7rem; font-weight: 600; color: var(--fg); }
+#settings-panel #lang-toggle { flex-direction: row; gap: 0.4rem; margin: 0; padding: 0; }
+#settings-panel #credit { position: static; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-subtle); font-size: 0.6rem; }
+body.clean #settings-panel { display: none; }
+
+/* Salidas: un botón con el estado agregado y un menú con todo lo de las vistas */
+#outputs-wrap { position: relative; }
+#outputs-menu { display: none; position: absolute; bottom: calc(100% + 0.5rem); right: 0; z-index: 260;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45); gap: 0.4rem; align-items: center; }
+#outputs-menu.show { display: flex; }
+body:not(.zz) #btn-outputs { padding: 0 0.9rem; }
+
+/* Clean: nada de menús */
+body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
+
+/* Móvil: el panel derecho ya solo tiene dos botones */
+@media (max-width: 500px) {
+  #panel-right { justify-content: flex-end; flex-direction: row; }
+  #outputs-menu { flex-wrap: wrap; max-width: calc(100vw - 2rem); }
+  #controls .step-btn { min-width: 4.5rem; }
+}
 </style>
 </head>
 <body>
@@ -1899,12 +1987,6 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       <div class="config-field">
         <label data-i18n="seconds">Segundos</label>
         <input type="number" id="input-seconds" value="0" min="0" max="59">
-      </div>
-    </div>
-    <div class="config-row" id="config-row-target" style="display:none">
-      <div class="config-field">
-        <label data-i18n="target-time">Hora objetivo</label>
-        <input type="time" id="input-target-time">
       </div>
     </div>
   </div>
@@ -1924,7 +2006,23 @@ body:not(.zz) .help-section strong { font-weight: 700; }
 </div>
 
 <div id="center">
-  <div id="mode-label">CUENTA ATRÁS</div>
+  <div id="mode-wrap">
+    <button id="mode-label" type="button" onclick="toggleModeMenu(event)" aria-haspopup="true" aria-expanded="false" aria-controls="mode-menu">CUENTA ATRÁS</button>
+    <div id="mode-menu">
+      <div id="mode-toggle">
+        <button class="mode-btn active" onclick="setMode('countdown')" id="btn-countdown" data-i18n="mode-countdown" aria-pressed="true">Cuenta atrás</button>
+        <button class="mode-btn" onclick="setMode('untiltime')" id="btn-untiltime" data-i18n="mode-untiltime" aria-pressed="false">Hasta hora</button>
+        <button class="mode-btn" onclick="setMode('countup')" id="btn-countup" data-i18n="mode-countup" aria-pressed="false">Cuenta adelante</button>
+        <button class="mode-btn" onclick="setMode('clock')" id="btn-clock" data-i18n="mode-clock" aria-pressed="false">Reloj</button>
+      </div>
+      <div class="config-row" id="config-row-target" style="display:none">
+        <div class="config-field">
+          <label data-i18n="target-time">Hora objetivo</label>
+          <input type="time" id="input-target-time">
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="display">05:00</div>
   <input id="display-edit" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Editar tiempo">
   <div id="progress-track">
@@ -1940,65 +2038,80 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   <div id="status" aria-live="polite"></div>
   <div id="message-display" aria-live="polite"></div>
   <div id="controls">
-    <button class="primary state-start" id="btn-startstop" onclick="toggleTimer()"></button>
-    <button class="state-red" onclick="requestReset()" data-i18n="btn-reset">Reset</button>
-    <button id="btn-pause" class="state-yellow" onclick="pauseTimer()" style="display:none" data-i18n="btn-pause"></button>
-    <button id="btn-sub-step" onclick="subtractThirty()">−30 seg</button>
-    <button id="btn-add-step" onclick="addMinute()">+1 min</button>
-    <button id="btn-blackout" onclick="toggleBlackout()" data-i18n="btn-blackout" aria-pressed="false">Blackout</button>
+    <div id="controls-main">
+      <button id="btn-sub-step" class="step-btn" onclick="subtractThirty()">−30 seg</button>
+      <button class="primary state-start" id="btn-startstop" onclick="toggleTimer()"></button>
+      <button id="btn-pause" class="state-yellow" onclick="pauseTimer()" style="display:none" data-i18n="btn-pause"></button>
+      <button id="btn-add-step" class="step-btn" onclick="addMinute()">+1 min</button>
+    </div>
+    <div id="controls-secondary">
+      <button id="btn-reset" class="state-red" onclick="requestReset()" data-i18n="btn-reset">Reset</button>
+      <button id="btn-blackout" onclick="toggleBlackout()" data-i18n="btn-blackout" aria-pressed="false">Blackout</button>
+    </div>
   </div>
   <div id="message-area">
     <input type="text" id="message-input">
     <button class="state-blue" onclick="sendMessage()" data-i18n="btn-send"></button>
-    <button class="state-blue" onclick="clearMessage()" data-i18n="btn-clear"></button>
+    <button class="state-blue" id="btn-clear-msg" onclick="clearMessage()" data-i18n="btn-clear"></button>
   </div>
 </div>
 
 <div id="panel-right">
   <div id="top-right">
-    <div id="mode-toggle">
-      <button class="mode-btn active" onclick="setMode('countdown')" id="btn-countdown" data-i18n="mode-countdown" aria-pressed="true">Cuenta atrás</button>
-      <button class="mode-btn" onclick="setMode('untiltime')" id="btn-untiltime" data-i18n="mode-untiltime" aria-pressed="false">Hasta hora</button>
-      <button class="mode-btn" onclick="setMode('countup')" id="btn-countup" data-i18n="mode-countup" aria-pressed="false">Cuenta adelante</button>
-      <button class="mode-btn" onclick="setMode('clock')" id="btn-clock" data-i18n="mode-clock" aria-pressed="false">Reloj</button>
-    </div>
     <div id="lang-theme-group">
-      <div id="lang-toggle">
-        <button class="lang-btn active" onclick="setLang('es')" id="btn-lang-es" aria-pressed="true">ES</button>
-        <button class="lang-btn" onclick="setLang('en')" id="btn-lang-en" aria-pressed="false">EN</button>
-      </div>
-      <button class="lang-btn" id="btn-theme" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema" aria-pressed="false">◐</button>
+      <button class="lang-btn" id="btn-settings" onclick="toggleSettings()" title="Ajustes (G)" aria-expanded="false" aria-controls="settings-panel"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="settings">Ajustes</span></button>
       <button class="lang-btn" id="btn-help" onclick="toggleHelp()" title="Ayuda (H)" aria-label="Ayuda" aria-pressed="false">?</button>
-    </div>
-  </div>
-  <div id="alerts">
-    <div class="alert-row">
-      <label class="lbl-warning" data-i18n="alert-warning">Preaviso (min)</label>
-      <input type="color" id="color-warning" class="alert-color-dot" value="#e8a000" title="Color del preaviso" aria-label="Color del preaviso">
-      <input type="number" id="input-warning" value="3" min="0" max="99">
-    </div>
-    <div class="alert-row">
-      <label class="lbl-danger" data-i18n="alert-danger">Alerta final (min)</label>
-      <input type="color" id="color-danger" class="alert-color-dot" value="#FF6363" title="Color de la alerta final" aria-label="Color de la alerta final">
-      <input type="number" id="input-danger" value="1" min="0" max="99">
-    </div>
-    <div class="alert-row" id="steps-row">
-      <label class="lbl-steps" data-i18n="steps-label">Ajuste (seg)</label>
-      <input type="number" id="input-step-minus" value="30" min="1" max="600" aria-label="Paso del botón −">
-      <input type="number" id="input-step-plus" value="60" min="1" max="600" aria-label="Paso del botón +">
-    </div>
-    <div class="alert-row" id="alerts-toggle-row">
-      <label class="lbl-alerts-toggle" data-i18n="alert-toggle">Alertas</label>
-      <button id="btn-alerts-toggle" onclick="toggleAlerts()" data-i18n="alert-on" aria-pressed="true">ON</button>
     </div>
   </div>
 </div>
 
+<aside id="settings-panel" role="dialog" aria-modal="false" aria-labelledby="settings-title">
+  <div id="settings-header">
+    <h2 id="settings-title" data-i18n="settings">Ajustes</h2>
+    <button id="btn-settings-close" onclick="toggleSettings()" aria-label="Cerrar ajustes">✕</button>
+  </div>
+  <div class="settings-section">
+    <div class="settings-eyebrow" data-i18n="sec-alerts">Alertas y ajuste de tiempo</div>
+    <div id="alerts">
+      <div class="alert-row">
+        <label class="lbl-warning" data-i18n="alert-warning">Preaviso (min)</label>
+        <input type="color" id="color-warning" class="alert-color-dot" value="#e8a000" title="Color del preaviso" aria-label="Color del preaviso">
+        <input type="number" id="input-warning" value="3" min="0" max="99">
+      </div>
+      <div class="alert-row">
+        <label class="lbl-danger" data-i18n="alert-danger">Alerta final (min)</label>
+        <input type="color" id="color-danger" class="alert-color-dot" value="#FF6363" title="Color de la alerta final" aria-label="Color de la alerta final">
+        <input type="number" id="input-danger" value="1" min="0" max="99">
+      </div>
+      <div class="alert-row" id="steps-row">
+        <label class="lbl-steps" data-i18n="steps-label">Ajuste (seg)</label>
+        <input type="number" id="input-step-minus" value="30" min="1" max="600" aria-label="Paso del botón −">
+        <input type="number" id="input-step-plus" value="60" min="1" max="600" aria-label="Paso del botón +">
+      </div>
+      <div class="alert-row" id="alerts-toggle-row">
+        <label class="lbl-alerts-toggle" data-i18n="alert-toggle">Alertas</label>
+        <button id="btn-alerts-toggle" onclick="toggleAlerts()" data-i18n="alert-on" aria-pressed="true">ON</button>
+      </div>
+    </div>
+  </div>
+  <div class="settings-section">
+    <div class="settings-eyebrow" data-i18n="sec-interface">Interfaz</div>
+    <div class="settings-row"><span data-i18n="lbl-language">Idioma</span>
+      <div id="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('es')" id="btn-lang-es" aria-pressed="true">ES</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-lang-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="settings-row"><span data-i18n="lbl-theme">Tema</span>
+      <button class="lang-btn" id="btn-theme" onclick="toggleTheme()" aria-pressed="false">Oscuro</button>
+    </div>
+  </div>
+  <div id="credit">Javier Tatay Rubio · <a href="mailto:javitatay@gmail.com">javitatay@gmail.com</a></div>
+</aside>
+
 <div id="blackout" onclick="toggleBlackout()"><span id="blackout-hint" data-i18n="blackout-hint">B · click para salir</span></div>
 
 <div id="overtime-banner"></div>
-
-<div id="credit">Javier Tatay Rubio · <a href="mailto:javitatay@gmail.com">javitatay@gmail.com</a></div>
 
 <div id="undo-toast" role="status" aria-live="polite">
   <span id="undo-toast-msg"></span>
@@ -2075,6 +2188,9 @@ body:not(.zz) .help-section strong { font-weight: 700; }
 </button>
 
 <div id="view-buttons">
+ <div id="outputs-wrap">
+  <button class="btn-view" id="btn-outputs" onclick="toggleOutputsMenu(event)" aria-haspopup="true" aria-expanded="false" aria-controls="outputs-menu"><span class="live-dot"></span><span data-i18n="outputs">Salidas</span></button>
+  <div id="outputs-menu">
   <button class="btn-view" id="btn-escenario-clock" onclick="toggleEscenarioClock()" title="Reloj en Escenario" aria-label="Reloj en vista Escenario" aria-pressed="false">
     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 15.5"/></svg>
   </button>
@@ -2106,6 +2222,8 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   <button class="btn-view" id="btn-view-audience" onclick="openView('audience')" title="Vista Audience (A)">
     <span class="live-dot"></span>Audience
   </button>
+  </div>
+ </div>
 </div>
 
 <script>
@@ -2513,6 +2631,14 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       'sc-addmin':     '+1 min',
       'sc-sub30':      '−30 seg',
       'steps-label':   'Ajuste (seg)',
+      'settings':      'Ajustes',
+      'outputs':       'Salidas',
+      'sec-alerts':    'Alertas y ajuste de tiempo',
+      'sec-interface': 'Interfaz',
+      'lbl-language':  'Idioma',
+      'lbl-theme':     'Tema',
+      'theme-dark':    'Oscuro',
+      'theme-light':   'Claro',
       'sc-edittime':   'editar tiempo',
       'esc-opt-full':    'Vista completa',
       'esc-opt-numbers': 'Solo números',
@@ -2527,7 +2653,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       'label-untiltime':'HASTA',
       'label-countup': 'CUENTA ADELANTE',
       'label-clock':   'RELOJ',
-      'status-ready':  'listo',
+      'status-ready':  'listo · toca el número para cambiar el tiempo',
       'status-running':'en curso',
       'status-paused': 'pausado',
       'status-overtime':'tiempo consumido',
@@ -2589,6 +2715,14 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       'sc-addmin':     '+1 min',
       'sc-sub30':      '−30 sec',
       'steps-label':   'Step (sec)',
+      'settings':      'Settings',
+      'outputs':       'Outputs',
+      'sec-alerts':    'Alerts and time step',
+      'sec-interface': 'Interface',
+      'lbl-language':  'Language',
+      'lbl-theme':     'Theme',
+      'theme-dark':    'Dark',
+      'theme-light':   'Light',
       'sc-edittime':   'edit time',
       'esc-opt-full':    'Full view',
       'esc-opt-numbers': 'Numbers only',
@@ -2603,7 +2737,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       'label-untiltime':'UNTIL',
       'label-countup': 'COUNT UP',
       'label-clock':   'CLOCK',
-      'status-ready':  'ready',
+      'status-ready':  'ready · tap the number to change the time',
       'status-running':'running',
       'status-paused': 'paused',
       'status-overtime':'time over',
@@ -2660,6 +2794,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       if (i18n[l][key]) el.textContent = i18n[l][key];
     });
     applyStepLabels();
+    applyThemeLabel();
 
     // Elementos dinámicos que dependen del estado actual
     document.getElementById('message-input').placeholder = i18n[l]['placeholder-msg'];
@@ -2804,8 +2939,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
     document.body.classList.toggle('light', currentTheme === 'light');
     const btn = document.getElementById('btn-theme');
-    btn.textContent = currentTheme === 'dark' ? '◐' : '●';
-    btn.title = currentTheme === 'dark' ? 'Tema claro' : 'Tema oscuro';
+    applyThemeLabel();
     btn.classList.add('active');
     btn.setAttribute('aria-pressed', String(currentTheme === 'light'));
     syncAlertColorPickers(savedAlertColors);
@@ -2995,6 +3129,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
         totalSeconds = computeUntilTimeSeconds();
       }
       running = true;
+      document.body.classList.add('running');
       setStartButtonLabel(true);
       btnStart.classList.remove('primary');
       document.getElementById('btn-pause').style.display = 'inline-block';
@@ -3017,6 +3152,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       // el pause cae entre dos ticks retrasados (tab en background, etc.).
       elapsed = tickAnchorElapsed + Math.round((Date.now() - tickAnchorWallClock) / 1000);
       running = false;
+      document.body.classList.remove('running');
       clearInterval(interval);
       document.getElementById('btn-pause').style.display = 'none';
       setStartButtonLabel(true);
@@ -3083,13 +3219,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     range.selectNodeContents(display);
     const textW = range.getBoundingClientRect().width;
     if (textW > 0) {
-      let maxW = window.innerWidth * (cleanMode ? 0.96 : 0.9);
-      // En modo normal, el reloj no debe pasar por debajo del panel de alertas (fijo a la derecha)
-      const alertsEl = document.getElementById('alerts');
-      if (!cleanMode && alertsEl) {
-        const ar = alertsEl.getBoundingClientRect();
-        if (ar.width > 0) maxW = Math.min(maxW, Math.max(window.innerWidth * 0.45, 2 * (ar.left - window.innerWidth / 2) - 40));
-      }
+      const maxW = window.innerWidth * (cleanMode ? 0.96 : 0.88);
       const maxH = window.innerHeight * (cleanMode ? 0.9  : 0.5);
       const px = Math.min(100 * maxW / textW, maxH / 0.9); // 0.9 = line-height
       const size = Math.max(24, Math.min(px, 1400)) + 'px';
@@ -3098,6 +3228,65 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     targets.forEach(el => { el.style.transition = ''; });
     fitLen = display.textContent.length;
   }
+
+  // ── Fase 1: Ajustes, menú de modo y menú de salidas ───
+  let settingsOpen = false;
+  let lastFocusBeforeSettings = null;
+  function toggleSettings() {
+    settingsOpen = !settingsOpen;
+    const panel = document.getElementById('settings-panel');
+    const btn = document.getElementById('btn-settings');
+    panel.classList.toggle('open', settingsOpen);
+    btn.classList.toggle('active', settingsOpen);
+    btn.setAttribute('aria-expanded', String(settingsOpen));
+    if (settingsOpen) {
+      closeMenus();
+      lastFocusBeforeSettings = document.activeElement;
+      setTimeout(() => document.getElementById('btn-settings-close').focus(), 50);
+    } else if (lastFocusBeforeSettings) {
+      lastFocusBeforeSettings.focus();
+      lastFocusBeforeSettings = null;
+    }
+  }
+  function applyThemeLabel() {
+    const btn = document.getElementById('btn-theme');
+    if (!btn) return;
+    btn.textContent = t(currentTheme === 'dark' ? 'theme-dark' : 'theme-light');
+  }
+  function setMenu(menuId, btnId, show) {
+    document.getElementById(menuId).classList.toggle('show', show);
+    document.getElementById(btnId).setAttribute('aria-expanded', String(show));
+  }
+  // Cierra los menús abiertos; devuelve true si había alguno
+  function closeMenus() {
+    let any = false;
+    [['mode-menu','mode-label'],['outputs-menu','btn-outputs']].forEach(([m,b]) => {
+      if (document.getElementById(m).classList.contains('show')) { any = true; setMenu(m, b, false); }
+    });
+    return any;
+  }
+  function toggleModeMenu(e) {
+    e.stopPropagation();
+    if (running) return; // el modo no se cambia con el contador en marcha
+    const show = !document.getElementById('mode-menu').classList.contains('show');
+    closeMenus();
+    setMenu('mode-menu', 'mode-label', show);
+  }
+  function toggleOutputsMenu(e) {
+    e.stopPropagation();
+    const show = !document.getElementById('outputs-menu').classList.contains('show');
+    closeMenus();
+    setMenu('outputs-menu', 'btn-outputs', show);
+  }
+  document.addEventListener('click', (e) => {
+    if (!document.getElementById('mode-wrap').contains(e.target)) setMenu('mode-menu', 'mode-label', false);
+    if (!document.getElementById('outputs-wrap').contains(e.target)) setMenu('outputs-menu', 'btn-outputs', false);
+  });
+  // Elegir un modo cierra el menú, salvo "Hasta hora", que necesita la hora objetivo
+  document.querySelectorAll('#mode-toggle .mode-btn').forEach(b => b.addEventListener('click', () => {
+    if (b.id !== 'btn-untiltime') setMenu('mode-menu', 'mode-label', false);
+    else setTimeout(() => document.getElementById('input-target-time').focus(), 30);
+  }));
 
   function addMinute() {
     if (mode === 'countdown' || mode === 'untiltime') {
@@ -3167,6 +3356,11 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       // El operador fija el tiempo restante real -> ajusta totalSeconds
       // manteniendo elapsed (el ancla de reloj real de la cuenta) intacto.
       totalSeconds = elapsed + parsed;
+      // Parado y sin empezar: la duración editada es la nueva duración inicial
+      if (mode === 'countdown' && !running && elapsed === 0) {
+        inputMin.value = Math.floor(Math.max(0, parsed) / 60);
+        inputSec.value = Math.max(0, parsed) % 60;
+      }
     } else if (mode === 'countup') {
       elapsed = Math.max(0, parsed);
       if (running) { tickAnchorWallClock = Date.now(); tickAnchorElapsed = elapsed; }
@@ -3179,6 +3373,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   function resetTimer() {
     clearInterval(interval);
     running = false;
+    document.body.classList.remove('running');
     elapsed = 0;
     // Un ponente elegido con el timer en marcha pasa a ser el cargado al hacer Reset
     if (pendingSpeaker) { loadedSpeaker = pendingSpeaker; pendingSpeaker = null; }
@@ -3222,6 +3417,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     if (!text) return;
     messageDisplay.textContent = text;
     messageDisplay.classList.add('visible');
+    document.body.classList.add('has-message');
     localStorage.setItem('tatimer_bc_message', JSON.stringify({ text, ts: Date.now() }));
   }
 
@@ -3229,6 +3425,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     document.getElementById('message-input').value = '';
     messageDisplay.textContent = '';
     messageDisplay.classList.remove('visible');
+    document.body.classList.remove('has-message');
     localStorage.setItem('tatimer_bc_message', JSON.stringify({ text: '', ts: Date.now() }));
   }
 
@@ -3274,8 +3471,10 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     if (e.code === 'KeyE')  openView('escenario');
     if (e.code === 'KeyA')  openView('audience');
     if (e.code === 'KeyH')  toggleHelp();
+    if (e.code === 'KeyG')  toggleSettings();
     if (e.code === 'KeyT')  startEditTime();
     // Escape sale del modo limpio (pantalla completa del timer), igual que la tecla C o el botón
+    if (e.code === 'Escape' && (settingsOpen || closeMenus())) { e.preventDefault(); if (settingsOpen) toggleSettings(); return; }
     if (e.code === 'Escape' && cleanMode) { e.preventDefault(); toggleClean(); }
   });
 
@@ -3409,6 +3608,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
           <div class="help-shortcut"><span class="key">E</span> Vista Escenario</div>
           <div class="help-shortcut"><span class="key">A</span> Vista Audience</div>
           <div class="help-shortcut"><span class="key">H</span> Esta ayuda</div>
+          <div class="help-shortcut"><span class="key">G</span> Ajustes</div>
         </div>
         <p style="margin-top:0.6rem;">Los atajos no se disparan mientras escribes en un campo de texto.</p>
       </div>
@@ -3456,6 +3656,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
           <div class="help-shortcut"><span class="key">E</span> Stage view</div>
           <div class="help-shortcut"><span class="key">A</span> Audience view</div>
           <div class="help-shortcut"><span class="key">H</span> This help</div>
+          <div class="help-shortcut"><span class="key">G</span> Settings</div>
         </div>
         <p style="margin-top:0.6rem;">Shortcuts don't fire while you're typing in a text field.</p>
       </div>
@@ -4113,6 +4314,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     const audLive = (now - lastSeenAud) < 4000;
     document.getElementById('btn-view-escenario').classList.toggle('live', escLive);
     document.getElementById('btn-view-audience').classList.toggle('live', audLive);
+    document.getElementById('btn-outputs').classList.toggle('live', escLive || audLive);
   }
 
   window.addEventListener('storage', e => {

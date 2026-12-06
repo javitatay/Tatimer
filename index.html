@@ -3039,6 +3039,8 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     document.getElementById('btn-add-step').textContent = '+' + fmtStep(stepPlus);
     document.getElementById('sc-sub-step').textContent  = '−' + fmtStep(stepMinus);
     document.getElementById('sc-add-step').textContent  = '+' + fmtStep(stepPlus);
+    document.querySelectorAll('.help-step-sub').forEach(el => { el.textContent = '−' + fmtStep(stepMinus); });
+    document.querySelectorAll('.help-step-add').forEach(el => { el.textContent = '+' + fmtStep(stepPlus); });
     document.getElementById('input-step-minus').value = stepMinus;
     document.getElementById('input-step-plus').value  = stepPlus;
   }
@@ -3397,8 +3399,8 @@ body:not(.zz) .help-section strong { font-weight: 700; }
         <div class="help-shortcuts-grid">
           <div class="help-shortcut"><span class="key">Space</span> Iniciar / pausar</div>
           <div class="help-shortcut"><span class="key">R</span> Reset</div>
-          <div class="help-shortcut"><span class="key">M</span> +1 min</div>
-          <div class="help-shortcut"><span class="key">S</span> −30 seg</div>
+          <div class="help-shortcut"><span class="key">M</span> <span class="help-step-add">+1 min</span></div>
+          <div class="help-shortcut"><span class="key">S</span> <span class="help-step-sub">−30 seg</span></div>
           <div class="help-shortcut"><span class="key">T</span> Editar tiempo</div>
           <div class="help-shortcut"><span class="key">B</span> Blackout</div>
           <div class="help-shortcut"><span class="key">C</span> Modo limpio</div>
@@ -3444,8 +3446,8 @@ body:not(.zz) .help-section strong { font-weight: 700; }
         <div class="help-shortcuts-grid">
           <div class="help-shortcut"><span class="key">Space</span> Start / pause</div>
           <div class="help-shortcut"><span class="key">R</span> Reset</div>
-          <div class="help-shortcut"><span class="key">M</span> +1 min</div>
-          <div class="help-shortcut"><span class="key">S</span> −30 sec</div>
+          <div class="help-shortcut"><span class="key">M</span> <span class="help-step-add">+1 min</span></div>
+          <div class="help-shortcut"><span class="key">S</span> <span class="help-step-sub">−30 sec</span></div>
           <div class="help-shortcut"><span class="key">T</span> Edit time</div>
           <div class="help-shortcut"><span class="key">B</span> Blackout</div>
           <div class="help-shortcut"><span class="key">C</span> Clean mode</div>
@@ -3473,6 +3475,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
 
   function renderHelpContent() {
     document.getElementById('help-body').innerHTML = helpContent[lang] || helpContent.es;
+    applyStepLabels();
     document.getElementById('help-title').textContent = lang === 'es' ? 'Ayuda' : 'Help';
     document.getElementById('btn-help-close').setAttribute('aria-label', lang === 'es' ? 'Cerrar ayuda' : 'Close help');
   }

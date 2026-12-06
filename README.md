@@ -145,41 +145,55 @@ El panel lateral de sesiones permite organizar un congreso o evento con varias p
 
 ### Estructura
 
-Cada **sesión** agrupa una lista de **ponentes**, cada uno con nombre del ponente, título de la ponencia y duración asignada (minutos : segundos).
+Cada **sesión** agrupa una lista de **ponentes**, cada uno con nombre del ponente, título de la ponencia (opcional) y duración asignada.
 
-Se pueden crear y gestionar múltiples sesiones — una por bloque del evento, por ejemplo. Las sesiones se guardan automáticamente en el navegador (`localStorage`) y persisten entre recargas. En cuanto hay dos o más, aparece un selector desplegable sobre el nombre para saltar entre ellas.
+Se pueden crear y gestionar múltiples sesiones — una por bloque del evento, por ejemplo. Todo se guarda automáticamente en el navegador (`localStorage`) y persiste entre recargas, incluido qué ponentes están hechos.
 
 ### Flujo de trabajo habitual
 
-1. Abre el panel (`P` o el botón `☰` lateral).
-2. Crea una sesión nueva y ponle nombre.
-3. Añade los ponentes con sus tiempos desde el formulario inferior.
-4. Reordena las tarjetas arrastrando si es necesario.
-5. Durante el evento, haz doble clic en la tarjeta del ponente: el tiempo se carga automáticamente en el timer, hace reset y su nombre aparece sobre el número, en lugar de «CUENTA ATRÁS». Con un solo clic solo se selecciona (es el que envía el botón Publicar). Si el timer está en marcha, el cambio se aplica en el siguiente Reset.
-6. Pulsa **Publicar** para enviar ese ponente a la vista Audience.
-7. Pulsa `Space` para arrancar.
+1. Abre el panel (`P` o el botón *Sesiones*).
+2. En el menú **⋯**, crea una *Nueva sesión*; el nombre queda listo para escribir.
+3. Pulsa **+ Añadir ponente** y rellena nombre, título y duración. La duración admite `15` (15 minutos) o `15:30`. `Enter` añade y deja el formulario listo para el siguiente.
+4. Si hace falta, reordena arrastrando la tarjeta (escritorio) o con ▲ ▼ en su editor (móvil y tablet).
+5. Durante el evento, pulsa **▶** en la tarjeta del primer ponente: su tiempo y su nombre pasan al temporizador. El doble clic en la tarjeta sigue funcionando.
+6. Pulsa `Space` para arrancar.
+7. Cuando termine, pulsa **Siguiente** (o la tecla `N`): el ponente actual se marca como hecho y se carga el siguiente pendiente. Si el contador está en marcha, pide confirmación y lo detiene.
+8. **Publicar en Audience** envía a la vista Audience el ponente seleccionado o, si no hay ninguno, el que está en el temporizador.
+
+### Estados de las tarjetas
+
+| Estado | Cómo se ve |
+|---|---|
+| En el temporizador | Tarjeta resaltada y etiqueta verde «En el temporizador» |
+| Entra al hacer Reset | Borde ámbar discontinuo. Pasa cuando cargas a otro ponente con el contador en marcha |
+| Siguiente | Línea azul a la izquierda y etiqueta «Siguiente». Es el que cargará el botón **Siguiente** |
+| Hecho | Atenuada, con ✓ en lugar del número |
 
 ### Opciones del panel
 
 | Elemento | Función |
 |---|---|
-| Selector de sesión | Cambia entre sesiones ya creadas (visible con 2 o más) |
-| Campo de nombre | Nombre de la sesión activa. `Enter` o *Guardar* para confirmar |
-| *Duplicar* | Copia la sesión activa entera (ponentes incluidos) como plantilla, p. ej. para el día 2 de un congreso |
-| *Nueva* | Crea una sesión vacía |
-| *Eliminar sesión* | Borra la sesión activa con confirmación (deshacer disponible 5 seg) |
-| Tarjeta de ponente | Un clic selecciona; doble clic carga su tiempo y su nombre en el timer |
-| `⠿` (asa de arrastre) | Reordena ponentes por drag & drop |
-| `✕` | Elimina el ponente de la lista (deshacer disponible 5 seg) |
-| Total | Duración acumulada de todos los ponentes de la sesión |
-| **Publicar** | Envía el ponente actualmente cargado a la vista Audience |
-| `↓ JSON` | Exporta solo la sesión activa como archivo `.json` |
-| `↑ JSON` | Importa uno o varios archivos — detecta automáticamente el formato (ver abajo) |
-| `⬇ Backup` | Exporta **todas** las sesiones de golpe, con fecha en el nombre del archivo |
+| Selector de sesión | Cambia de sesión |
+| `✎` | Renombra la sesión activa en el sitio. `Enter` guarda, `Esc` cancela |
+| `⋯` | Menú con Nueva sesión, Duplicar, Renombrar, Reiniciar progreso, Exportar esta sesión, Importar, Copia de todas y Eliminar sesión |
+| **▶** | Carga ese ponente en el temporizador. Con el contador en marcha, entra al hacer Reset |
+| Nombre del ponente | Abre el editor: nombre, título, duración, «Hecho», ▲ ▼ para reordenar y Eliminar (deshacer disponible 5 seg) |
+| `⠿` (asa de arrastre) | Reordena ponentes arrastrando, en escritorio |
+| **Siguiente** | Marca el actual como hecho y carga el siguiente pendiente (tecla `N`) |
+| **Publicar en Audience** | Envía el ponente seleccionado, o el del temporizador, a la vista Audience |
+| Total · quedan | Duración de toda la sesión y de los ponentes que faltan |
+| *Duplicar* (⋯) | Copia la sesión entera como plantilla, p. ej. para el día 2 de un congreso |
+| *Reiniciar progreso* (⋯) | Quita las marcas de «hecho» de toda la sesión |
+| *Exportar esta sesión* (⋯) | Descarga la sesión activa como `.json` |
+| *Importar sesiones* (⋯) | Importa uno o varios archivos; detecta el formato automáticamente (ver abajo) |
+| *Copia de todas las sesiones* (⋯) | Exporta **todas** las sesiones de golpe, con fecha en el nombre del archivo |
+| *Eliminar sesión* (⋯) | Borra la sesión activa con confirmación (deshacer disponible 5 seg) |
 
 > Solo se puede deshacer la última eliminación: si borras dos elementos seguidos, la posibilidad de recuperar el primero desaparece.
 
 ### Formato de exportación / importación
+
+Cada ponente puede llevar además `"done": true` si está marcado como hecho. Es opcional: los archivos sin ese campo se importan igual que siempre.
 
 Sesión individual (lo que genera `↓ JSON`):
 
@@ -270,6 +284,7 @@ La pantalla muestra solo lo que se usa durante el show. La configuración está 
 | `A` | Abrir / enfocar vista Audience |
 | `H` | Abrir / cerrar el panel de ayuda |
 | `G` | Abrir / cerrar Ajustes |
+| `N` | Siguiente ponente |
 
 ---
 
@@ -589,41 +604,55 @@ The side sessions panel lets you organise a conference or event with several tal
 
 ### Structure
 
-Each **session** groups a list of **speakers**, each with a speaker name, talk title and assigned duration (minutes : seconds).
+Each **session** groups a list of **speakers**, each with a speaker name, talk title (optional) and assigned duration.
 
-You can create and manage multiple sessions — one per block of the event, for example. Sessions are saved automatically in the browser (`localStorage`) and persist across reloads. As soon as there are two or more, a drop-down selector appears above the name to jump between them.
+You can create and manage multiple sessions — one per block of the event, for example. Everything is saved automatically in the browser (`localStorage`) and persists across reloads, including which speakers are done.
 
 ### Usual workflow
 
-1. Open the panel (`P` or the `☰` side button).
-2. Create a new session and give it a name.
-3. Add the speakers with their times from the form at the bottom.
-4. Reorder the cards by dragging if needed.
-5. During the event, double-click the speaker's card: the time is loaded into the timer, it resets, and the speaker's name appears above the number in place of "COUNTDOWN". A single click only selects (that is the one the Publish button sends). If the timer is running, the change is applied at the next Reset.
-6. Press **Publish** to send that speaker to the Audience view.
-7. Press `Space` to start.
+1. Open the panel (`P` or the *Sessions* button).
+2. In the **⋯** menu, create a *New session*; the name is ready to type.
+3. Press **+ Add speaker** and fill in the name, title and duration. The duration accepts `15` (15 minutes) or `15:30`. `Enter` adds it and leaves the form ready for the next one.
+4. If needed, reorder by dragging the card (desktop) or with ▲ ▼ in its editor (phone and tablet).
+5. During the event, press **▶** on the first speaker's card: their time and name go to the timer. Double-clicking the card still works.
+6. Press `Space` to start.
+7. When they finish, press **Next** (or the `N` key): the current speaker is marked as done and the next pending one is loaded. If the counter is running, it asks for confirmation and stops it.
+8. **Publish to Audience** sends the selected speaker to the Audience view or, if none is selected, the one on the timer.
+
+### Card states
+
+| State | How it looks |
+|---|---|
+| On the timer | Highlighted card and green “On the timer” label |
+| Loads on Reset | Dashed amber border. Happens when you load another speaker while the counter is running |
+| Next | Blue line on the left and “Next” label. It is the one the **Next** button will load |
+| Done | Dimmed, with ✓ instead of the number |
 
 ### Panel options
 
 | Element | Function |
 |---|---|
-| Session selector | Switches between sessions already created (visible with 2 or more) |
-| Name field | Name of the active session. `Enter` or *Save* to confirm |
-| *Duplicate* | Copies the entire active session (speakers included) as a template, e.g. for day 2 of a conference |
-| *New* | Creates an empty session |
-| *Delete session* | Deletes the active session with confirmation (undo available for 5 sec) |
-| Speaker card | Single click selects; double-click loads their time and name into the timer |
-| `⠿` (drag handle) | Reorders speakers by drag & drop |
-| `✕` | Removes the speaker from the list (undo available for 5 sec) |
-| Total | Accumulated duration of all the speakers in the session |
-| **Publish** | Sends the currently loaded speaker to the Audience view |
-| `↓ JSON` | Exports only the active session as a `.json` file |
-| `↑ JSON` | Imports one or several files — automatically detects the format (see below) |
-| `⬇ Backup` | Exports **all** sessions at once, with the date in the file name |
+| Session selector | Switches session |
+| `✎` | Renames the active session in place. `Enter` saves, `Esc` cancels |
+| `⋯` | Menu with New session, Duplicate, Rename, Reset progress, Export this session, Import, Back up all and Delete session |
+| **▶** | Loads that speaker on the timer. While the counter is running, it loads on Reset |
+| Speaker name | Opens the editor: name, title, duration, “Done”, ▲ ▼ to reorder and Delete (undo available for 5 sec) |
+| `⠿` (drag handle) | Reorders speakers by dragging, on desktop |
+| **Next** | Marks the current one as done and loads the next pending one (`N` key) |
+| **Publish to Audience** | Sends the selected speaker, or the one on the timer, to the Audience view |
+| Total · left | Duration of the whole session and of the speakers still to go |
+| *Duplicate* (⋯) | Copies the entire session as a template, e.g. for day 2 of a conference |
+| *Reset progress* (⋯) | Clears the “done” marks for the whole session |
+| *Export this session* (⋯) | Downloads the active session as `.json` |
+| *Import sessions* (⋯) | Imports one or several files; detects the format automatically (see below) |
+| *Back up all sessions* (⋯) | Exports **all** sessions at once, with the date in the file name |
+| *Delete session* (⋯) | Deletes the active session with confirmation (undo available for 5 sec) |
 
 > Only the last deletion can be undone: if you delete two items in a row, the chance to recover the first one disappears.
 
 ### Export / import format
+
+Each speaker may also carry `"done": true` if it is marked as done. It is optional: files without that field import exactly as before.
 
 Single session (what `↓ JSON` generates):
 
@@ -714,6 +743,7 @@ The screen shows only what is used during the show. Configuration lives in **Set
 | `A` | Open / focus Audience view |
 | `H` | Open / close the help panel |
 | `G` | Open / close Settings |
+| `N` | Next speaker |
 
 ---
 

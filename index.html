@@ -2081,6 +2081,82 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
   #outputs-menu { top: calc(100% + 0.5rem); bottom: auto; }
   #esc-options-popover { top: calc(100% + 0.5rem); bottom: auto; }
 }
+
+/* ══ Panel de sesiones v2 ══════════════════════════════════════════ */
+#sessions-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.7rem; }
+#sess-menu-wrap { position: relative; }
+#btn-sess-menu { min-width: 2.4rem; font-size: 1rem; line-height: 1; padding: 0.3rem 0.6rem; }
+#sess-menu { display: none; position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20; min-width: 15rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45); flex-direction: column; }
+#sess-menu.show { display: flex; }
+body:not(.zz) #sess-menu { border: 2px solid var(--ink); }
+#sess-menu button, body:not(.zz) #sess-menu button { background: none; border: none; box-shadow: none; text-align: left;
+  padding: 0.55rem 0.7rem; font-size: 0.72rem; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--fg);
+  border-radius: 6px; transform: none; min-height: 0; justify-content: flex-start; }
+#sess-menu button:hover, body:not(.zz) #sess-menu button:hover { background: var(--card-surface); transform: none; box-shadow: none; }
+#sess-menu button.danger, body:not(.zz) #sess-menu button.danger { color: var(--alert-danger); }
+.sess-menu-sep { height: 1px; background: var(--border-subtle); margin: 0.3rem 0.2rem; }
+
+#session-name-row { display: flex; gap: 0.4rem; align-items: center; }
+#session-switcher { flex: 1; min-width: 0; width: auto; }
+#input-session-name { display: none; flex: 1; min-width: 0; }
+#session-name-row.renaming #session-switcher, #session-name-row.renaming #btn-rename-session { display: none; }
+#session-name-row.renaming #input-session-name { display: block; }
+#btn-rename-session { min-width: 2.4rem; padding: 0.3rem 0.5rem; }
+#session-actions { display: none !important; }
+
+.sessions-group-label { display: none; }
+.sessions-empty { padding: 1.5rem 1.2rem; font-size: 0.72rem; color: var(--mid); text-align: center; font-style: italic; }
+
+.speaker-card { display: block; padding: 0; cursor: default; }
+.speaker-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.6rem 0.55rem 0.5rem; }
+.speaker-info, body:not(.zz) .speaker-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem;
+  background: none; border: none; box-shadow: none; padding: 0.1rem 0; text-align: left; cursor: pointer; text-transform: none;
+  letter-spacing: 0; color: inherit; font-weight: inherit; transform: none !important; min-height: 0; }
+.speaker-info .speaker-name, .speaker-info .speaker-title { max-width: 100%; display: block; }
+.speaker-badge { font-size: 0.55rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); margin-top: 0.15rem; }
+.speaker-card.active .speaker-badge { color: #22a83c; }
+.speaker-card.pending .speaker-badge { color: var(--alert-warning); }
+.speaker-card.next .speaker-badge { color: var(--raycast-blue); }
+.speaker-card.pending, body:not(.zz) .speaker-card.pending { border: 2px dashed var(--alert-warning); }
+.speaker-card.next:not(.active) { box-shadow: inset 3px 0 0 var(--raycast-blue); }
+.speaker-card.done:not(.active):not(.editing) .speaker-row { opacity: 0.45; }
+.speaker-card.done .speaker-index { color: #22a83c; font-weight: 800; }
+.speaker-load, body:not(.zz) .speaker-load { flex: 0 0 auto; width: 2.3rem; height: 2.3rem; padding: 0; display: inline-flex;
+  align-items: center; justify-content: center; font-size: 0.8rem; border-radius: 50%; }
+.speaker-card.active .speaker-load { opacity: 0.45; }
+.speaker-card.editing, body:not(.zz) .speaker-card.editing { border-color: var(--border); background: var(--card-surface); }
+.speaker-edit { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.2rem 0.8rem 0.8rem; }
+.speaker-edit .form-row, #add-speaker-form .form-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.form-actions { justify-content: flex-end; }
+.sess-dur-label, .sess-done-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+.sess-done-label { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; cursor: pointer; }
+.sess-input.sess-dur { width: 5.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.sess-btn.danger { color: var(--alert-danger); }
+.sess-btn:disabled { opacity: 0.35; cursor: default; }
+
+#btn-show-add, body:not(.zz) #btn-show-add { display: block; width: calc(100% - 1.6rem); margin: 0.6rem 0.8rem 1rem; padding: 0.7rem;
+  background: none; border: 1px dashed var(--border); box-shadow: none; color: var(--mid); font-size: 0.7rem; border-radius: 10px; }
+#btn-show-add:hover { color: var(--fg); border-color: var(--fg); }
+#add-speaker-form { display: none; flex-direction: column; gap: 0.5rem; margin: 0.4rem 0.8rem 1rem; padding: 0.9rem; border: 1px solid var(--border); border-radius: 10px; }
+body:not(.zz) #add-speaker-form { border: 2px solid var(--ink); }
+#sessions-panel.adding #add-speaker-form { display: flex; }
+#sessions-panel.adding #btn-show-add { display: none; }
+
+#sessions-footer { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; }
+#btn-next-speaker { width: 100%; min-height: 48px; font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body:not(.zz) #btn-next-speaker { background: var(--yellow); color: var(--ink-fixed); border-color: var(--ink); font-weight: 800; }
+#btn-next-speaker:disabled { opacity: 0.4; cursor: default; }
+#btn-publicar { width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#btn-publicar:disabled { opacity: 0.4; cursor: default; }
+#sessions-total { text-align: center; font-size: 0.65rem; color: var(--mid); }
+#sessions-total span { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) {
+  .speaker-load, body:not(.zz) .speaker-load { width: 44px; height: 44px; }
+  #btn-sess-menu, #btn-rename-session, .speaker-edit .sess-btn, #add-speaker-form .sess-btn, #btn-add-speaker, #btn-publicar { min-height: 44px; }
+  .drag-handle { display: none; }
+}
 </style>
 </head>
 <body>
@@ -2243,48 +2319,53 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
 
 <div id="sessions-panel">
   <div id="sessions-header">
-    <div id="sessions-title" data-i18n-sess="panel-title">SESIONES</div>
-    <div id="session-name-row">
-      <select id="session-switcher" onchange="switchSession(this.value)" style="display:none"></select>
-      <input type="text" id="input-session-name" data-i18n-sess-ph="session-placeholder" placeholder="Nombre de la sesión…" maxlength="60">
+    <div id="sessions-title-row">
+      <div id="sessions-title" data-sk="panel-title">SESIONES</div>
+      <div id="sess-menu-wrap">
+        <button class="sess-btn" id="btn-sess-menu" onclick="toggleSessMenu(event)" aria-haspopup="true" aria-expanded="false" aria-controls="sess-menu" data-sk-label="menu-label" aria-label="Más opciones">⋯</button>
+        <div id="sess-menu" role="menu">
+          <button role="menuitem" onclick="sessMenuAction('new')" data-sk="m-new">Nueva sesión</button>
+          <button role="menuitem" onclick="sessMenuAction('dup')" data-sk="m-dup">Duplicar sesión</button>
+          <button role="menuitem" onclick="sessMenuAction('rename')" data-sk="m-rename">Renombrar sesión</button>
+          <button role="menuitem" onclick="sessMenuAction('reset')" data-sk="m-reset">Reiniciar progreso</button>
+          <div class="sess-menu-sep"></div>
+          <button role="menuitem" onclick="sessMenuAction('export')" data-sk="m-export">Exportar esta sesión (JSON)</button>
+          <button role="menuitem" onclick="sessMenuAction('import')" data-sk="m-import">Importar sesiones (JSON)</button>
+          <button role="menuitem" onclick="sessMenuAction('backup')" data-sk="m-backup">Copia de todas las sesiones</button>
+          <div class="sess-menu-sep"></div>
+          <button role="menuitem" class="danger" id="btn-delete-session" onclick="sessMenuAction('delete')" data-sk="m-delete">Eliminar sesión</button>
+        </div>
+      </div>
     </div>
-    <div id="session-actions">
-      <button class="sess-btn" onclick="saveSession()" data-i18n-sess="btn-save">Guardar</button>
-      <button class="sess-btn" onclick="duplicateCurrentSession()" data-i18n-sess="btn-duplicate">Duplicar</button>
-      <button class="sess-btn" onclick="newSession()" data-i18n-sess="btn-new">Nueva</button>
-      <button class="sess-btn" id="btn-delete-session" onclick="deleteCurrentSession()" data-i18n-sess="btn-delete-sess">Eliminar sesión</button>
+    <div id="session-name-row">
+      <select id="session-switcher" onchange="switchSession(this.value)"></select>
+      <input type="text" id="input-session-name" data-sk-ph="session-placeholder" placeholder="Nombre de la sesión…" maxlength="60">
+      <button class="sess-btn" id="btn-rename-session" onclick="startRenameSession()" data-sk-label="m-rename" aria-label="Renombrar sesión" title="Renombrar sesión">✎</button>
     </div>
   </div>
 
   <div id="sessions-list-wrap">
     <div id="sessions-list"><!-- speaker cards injected here --></div>
-  </div>
-
-  <div id="add-speaker-form">
-    <div id="add-speaker-form-title" data-i18n-sess="form-title">AÑADIR PONENTE</div>
-    <div class="form-row">
-      <input type="text" class="sess-input" id="new-speaker-name" data-i18n-sess-ph="ph-speaker" placeholder="Nombre del ponente" maxlength="60">
-    </div>
-    <div class="form-row">
-      <input type="text" class="sess-input" id="new-speaker-title" data-i18n-sess-ph="ph-title" placeholder="Título de la ponencia" maxlength="80">
-    </div>
-    <div class="form-row" style="align-items:center; gap:0.6rem;">
-      <input type="number" class="sess-input small" id="new-speaker-min" value="15" min="0" max="99" title="Minutos">
-      <span style="font-size:0.7rem;color:var(--mid)">:</span>
-      <input type="number" class="sess-input small" id="new-speaker-sec" value="0" min="0" max="59" title="Segundos">
-      <span style="font-size:0.6rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;" data-i18n-sess="min-sec-label">min : seg</span>
-      <button id="btn-add-speaker" onclick="addSpeaker()" data-i18n-sess="btn-add">+ Añadir</button>
+    <button id="btn-show-add" onclick="toggleAddForm(true)" data-sk="btn-show-add">+ Añadir ponente</button>
+    <div id="add-speaker-form">
+      <div id="add-speaker-form-title" data-sk="form-title">AÑADIR PONENTE</div>
+      <input type="text" class="sess-input" id="new-speaker-name" data-sk-ph="ph-speaker" placeholder="Nombre del ponente" maxlength="60">
+      <input type="text" class="sess-input" id="new-speaker-title" data-sk-ph="ph-title" placeholder="Título de la ponencia (opcional)" maxlength="80">
+      <div class="form-row">
+        <label class="sess-dur-label" for="new-speaker-dur" data-sk="dur-label">Duración</label>
+        <input type="text" class="sess-input sess-dur" id="new-speaker-dur" value="15:00" inputmode="numeric" placeholder="mm:ss">
+      </div>
+      <div class="form-row form-actions">
+        <button class="sess-btn" onclick="toggleAddForm(false)" data-sk="btn-cancel">Cancelar</button>
+        <button id="btn-add-speaker" onclick="addSpeaker()" data-sk="btn-add">+ Añadir</button>
+      </div>
     </div>
   </div>
 
   <div id="sessions-footer">
-    <div id="sessions-total"><span data-i18n-sess="total-label">Total:</span> <span id="total-time-display">00:00</span></div>
-    <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
-      <button class="sess-btn" id="btn-publicar" onclick="publishToAudience()" data-i18n-sess="btn-publicar" title="Enviar ponente activo a vista Audience">⬆ Publicar</button>
-      <button class="sess-btn" onclick="exportSession()" data-i18n-sess="btn-export" title="Exportar JSON (esta sesión)">↓ JSON</button>
-      <button class="sess-btn" onclick="triggerImport()" data-i18n-sess="btn-import" title="Importar JSON (una o varias sesiones)">↑ JSON</button>
-      <button class="sess-btn" onclick="exportAllSessions()" data-i18n-sess="btn-export-all" title="Backup: exporta todas las sesiones">⬇ Backup</button>
-    </div>
+    <button id="btn-next-speaker" onclick="nextSpeaker()"></button>
+    <button class="sess-btn" id="btn-publicar" onclick="publishToAudience()"></button>
+    <div id="sessions-total"><span id="total-time-display">00:00</span></div>
   </div>
   <input type="file" id="import-file-input" accept=".json" style="display:none" onchange="importSession(event)">
 </div>
@@ -2783,7 +2864,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
       'sess-btn-delete-sess': 'Eliminar sesión',
       'sess-form-title':      'AÑADIR PONENTE',
       'sess-ph-speaker':      'Nombre del ponente',
-      'sess-ph-title':        'Título de la ponencia',
+      'sess-ph-title':        'Título de la ponencia (opcional)',
       'sess-min-sec-label':   'min : seg',
       'sess-btn-add':         '+ Añadir',
       'sess-total-label':     'Total:',
@@ -2792,7 +2873,34 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
       'sess-btn-export-all':  '⬇ Backup',
       'sess-switcher-label':  'Cambiar de sesión',
       'sess-no-speakers':     'Sin ponentes. Añade el primero.',
-      'sess-load-tip':        'Doble click para cargar tiempo',
+      'sess-load-tip':        'Cargar en el temporizador',
+      'sess-menu-label':      'Más opciones de la sesión',
+      'sess-m-new':           'Nueva sesión',
+      'sess-m-dup':           'Duplicar sesión',
+      'sess-m-rename':        'Renombrar sesión',
+      'sess-m-reset':         'Reiniciar progreso',
+      'sess-m-export':        'Exportar esta sesión (JSON)',
+      'sess-m-import':        'Importar sesiones (JSON)',
+      'sess-m-backup':        'Copia de todas las sesiones',
+      'sess-m-delete':        'Eliminar sesión',
+      'sess-btn-show-add':    '+ Añadir ponente',
+      'sess-btn-cancel':      'Cancelar',
+      'sess-dur-label':       'Duración',
+      'sess-done-label':      'Hecho',
+      'sess-move-up':         'Subir',
+      'sess-move-down':       'Bajar',
+      'sess-delete-speaker':  'Eliminar',
+      'sess-done-edit':       'Listo',
+      'sess-edit-tip':        'Editar ponente',
+      'sess-badge-loaded':    'En el temporizador',
+      'sess-badge-pending':   'Entra al hacer Reset',
+      'sess-badge-next':      'Siguiente',
+      'sess-badge-done':      'Hecho',
+      'sess-next':            'Siguiente:',
+      'sess-no-next':         'No quedan ponentes',
+      'sess-publish':         'Publicar en Audience',
+      'sess-total':           'Total',
+      'sess-left':            'quedan',
       'sess-btn-publicar':    '⬆ Publicar',
       'sc-escenario':         'vista escenario',
       'sc-audience':          'vista audience',
@@ -2867,7 +2975,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
       'sess-btn-delete-sess': 'Delete session',
       'sess-form-title':      'ADD SPEAKER',
       'sess-ph-speaker':      'Speaker name',
-      'sess-ph-title':        'Talk title',
+      'sess-ph-title':        'Talk title (optional)',
       'sess-min-sec-label':   'min : sec',
       'sess-btn-add':         '+ Add',
       'sess-total-label':     'Total:',
@@ -2876,7 +2984,34 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
       'sess-btn-export-all':  '⬇ Backup',
       'sess-switcher-label':  'Switch session',
       'sess-no-speakers':     'No speakers yet. Add the first one.',
-      'sess-load-tip':        'Double-click to load time',
+      'sess-load-tip':        'Load on the timer',
+      'sess-menu-label':      'More session options',
+      'sess-m-new':           'New session',
+      'sess-m-dup':           'Duplicate session',
+      'sess-m-rename':        'Rename session',
+      'sess-m-reset':         'Reset progress',
+      'sess-m-export':        'Export this session (JSON)',
+      'sess-m-import':        'Import sessions (JSON)',
+      'sess-m-backup':        'Back up all sessions',
+      'sess-m-delete':        'Delete session',
+      'sess-btn-show-add':    '+ Add speaker',
+      'sess-btn-cancel':      'Cancel',
+      'sess-dur-label':       'Duration',
+      'sess-done-label':      'Done',
+      'sess-move-up':         'Move up',
+      'sess-move-down':       'Move down',
+      'sess-delete-speaker':  'Delete',
+      'sess-done-edit':       'Done',
+      'sess-edit-tip':        'Edit speaker',
+      'sess-badge-loaded':    'On the timer',
+      'sess-badge-pending':   'Loads on Reset',
+      'sess-badge-next':      'Next',
+      'sess-badge-done':      'Done',
+      'sess-next':            'Next:',
+      'sess-no-next':         'No speakers left',
+      'sess-publish':         'Publish to Audience',
+      'sess-total':           'Total',
+      'sess-left':            'left',
       'sess-btn-publicar':    '⬆ Publish',
       'sc-escenario':         'stage view',
       'sc-audience':          'audience view',
@@ -3625,6 +3760,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     if (e.code === 'KeyA')  openView('audience');
     if (e.code === 'KeyH')  toggleHelp();
     if (e.code === 'KeyG')  toggleSettings();
+    if (e.code === 'KeyN')  nextSpeaker();
     if (e.code === 'KeyT')  startEditTime();
     // Escape sale del modo limpio (pantalla completa del timer), igual que la tecla C o el botón
     if (e.code === 'Escape' && (settingsOpen || closeMenus())) { e.preventDefault(); if (settingsOpen) toggleSettings(); return; }
@@ -3694,8 +3830,8 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     // Gestión de foco: al abrir, mover al primer campo; al cerrar, restaurar
     if (sessionsPanelOpen) {
       lastFocusBeforePanel = document.activeElement;
-      const nameInput = document.getElementById('input-session-name');
-      if (nameInput) setTimeout(() => nameInput.focus(), 50);
+      const first = document.getElementById('btn-next-speaker');
+      if (first) setTimeout(() => (first.disabled ? document.getElementById('btn-sess-menu') : first).focus(), 50);
     } else if (lastFocusBeforePanel) {
       lastFocusBeforePanel.focus();
       lastFocusBeforePanel = null;
@@ -3710,6 +3846,10 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     if (!sessionsPanelOpen) return;
     if (e.code === 'Escape') {
       e.preventDefault();
+      if (closeSessMenu()) return;
+      if (renamingSession) { finishRenameSession(false); return; }
+      if (document.getElementById('sessions-panel').classList.contains('adding')) { toggleAddForm(false); return; }
+      if (editingIdx !== null) { editingIdx = null; renderSessionsPanel(); return; }
       toggleSessionsPanel();
       return;
     }
@@ -3736,8 +3876,8 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
       </div>
       <div class="help-section">
         <div class="help-eyebrow">👥 Sesiones</div>
-        <p>Cada sesión agrupa una lista de ponentes con su tiempo. El selector aparece en cuanto hay dos o más sesiones creadas.</p>
-        <p><strong>Duplicar</strong> copia la sesión activa como plantilla (útil para el día 2 de un congreso). <strong>↓ JSON</strong> exporta solo la sesión activa; <strong>⬇ Backup</strong> exporta todas de golpe. <strong>↑ JSON</strong> detecta automáticamente si el archivo es una sesión, varias, o un backup completo.</p>
+        <p>Cada sesión agrupa una lista de ponentes con su tiempo. <strong>▶</strong> carga a un ponente en el temporizador; tocar su nombre abre el editor (nombre, título, duración, orden y «hecho»). <strong>Siguiente</strong> (tecla <strong>N</strong>) marca el actual como hecho y carga el siguiente.</p>
+        <p>En el menú <strong>⋯</strong>: nueva sesión, duplicar (útil para el día 2 de un congreso), renombrar, reiniciar progreso, exportar esta sesión, importar, copia de todas y eliminar.</p>
         <p>Eliminar un ponente o una sesión ofrece <strong>deshacer</strong> durante 5 segundos.</p>
       </div>
       <div class="help-section">
@@ -3762,6 +3902,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
           <div class="help-shortcut"><span class="key">A</span> Vista Audience</div>
           <div class="help-shortcut"><span class="key">H</span> Esta ayuda</div>
           <div class="help-shortcut"><span class="key">G</span> Ajustes</div>
+          <div class="help-shortcut"><span class="key">N</span> Siguiente ponente</div>
         </div>
         <p style="margin-top:0.6rem;">Los atajos no se disparan mientras escribes en un campo de texto.</p>
       </div>
@@ -3784,8 +3925,8 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
       </div>
       <div class="help-section">
         <div class="help-eyebrow">👥 Sessions</div>
-        <p>Each session groups a list of speakers with their time. The switcher appears once you have two or more sessions.</p>
-        <p><strong>Duplicate</strong> copies the active session as a template (handy for day 2 of a conference). <strong>↓ JSON</strong> exports only the active session; <strong>⬇ Backup</strong> exports all of them at once. <strong>↑ JSON</strong> auto-detects whether the file is one session, several, or a full backup.</p>
+        <p>Each session groups a list of speakers with their time. <strong>▶</strong> loads a speaker on the timer; tapping their name opens the editor (name, title, duration, order and “done”). <strong>Next</strong> (<strong>N</strong> key) marks the current one as done and loads the next.</p>
+        <p>In the <strong>⋯</strong> menu: new session, duplicate (handy for day 2 of a conference), rename, reset progress, export this session, import, back up all and delete.</p>
         <p>Deleting a speaker or a session offers <strong>undo</strong> for 5 seconds.</p>
       </div>
       <div class="help-section">
@@ -3810,6 +3951,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
           <div class="help-shortcut"><span class="key">A</span> Audience view</div>
           <div class="help-shortcut"><span class="key">H</span> This help</div>
           <div class="help-shortcut"><span class="key">G</span> Settings</div>
+          <div class="help-shortcut"><span class="key">N</span> Next speaker</div>
         </div>
         <p style="margin-top:0.6rem;">Shortcuts don't fire while you're typing in a text field.</p>
       </div>
@@ -3888,98 +4030,312 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     renderSessionsPanel();
   }
 
+  function speakerSecs(sp) { return (parseInt(sp.min)||0)*60 + (parseInt(sp.sec)||0); }
+  function fmtSecs(t) { return fmtDur(Math.floor(t/60), t%60); }
+  // Duración de ponente: "15" = 15 min; "15:30" = 15 min 30 s
+  function parseSpeakerDur(str) {
+    str = String(str||'').trim().replace(',', ':').replace('.', ':');
+    if (!str) return null;
+    if (str.includes(':')) {
+      const [a,b] = str.split(':'); const m = parseInt(a,10), sc = parseInt(b,10);
+      if (!Number.isFinite(m) && !Number.isFinite(sc)) return null;
+      return Math.max(0, (Number.isFinite(m)?m:0)*60 + Math.min(59, Number.isFinite(sc)?sc:0));
+    }
+    const n = parseInt(str,10); return Number.isFinite(n) ? Math.max(0, n*60) : null;
+  }
+  // Ponente "actual": el que está en el temporizador, o el que entrará al hacer Reset
+  function currentSpeakerIdx(sess) {
+    if (!sess) return -1;
+    const cur = pendingSpeaker || loadedSpeaker;
+    return cur ? sess.speakers.indexOf(cur) : -1;
+  }
+  // Siguiente ponente no hecho después del actual (si no hay, el primero pendiente)
+  function findNextIdx(sess) {
+    if (!sess || !sess.speakers.length) return -1;
+    const ci = currentSpeakerIdx(sess);
+    const n = sess.speakers.length;
+    for (let k = 1; k <= n; k++) {
+      const i = ((ci < 0 ? -1 : ci) + k) % n;
+      if (i === ci) continue;
+      if (!sess.speakers[i].done) return i;
+    }
+    return -1;
+  }
+
+  let editingIdx = null;   // ponente con el editor abierto
+  let renamingSession = false;
+
   function renderSessionsPanel() {
     const sess = getActiveSession();
 
     renderSessionSwitcher();
-
-    // Session name input
+    const hasSess = !!sess;
+    document.getElementById('session-name-row').style.display = hasSess ? '' : 'none';
+    document.getElementById('session-name-row').classList.toggle('renaming', renamingSession);
     const nameInput = document.getElementById('input-session-name');
-    nameInput.value = sess ? sess.name : '';
+    if (!renamingSession) nameInput.value = sess ? sess.name : '';
 
     const list = document.getElementById('sessions-list');
     list.innerHTML = '';
+    const speakers = sess ? (sess.speakers || []) : [];
+    if (editingIdx !== null && !speakers[editingIdx]) editingIdx = null;
 
-    if (!sess || !sess.speakers || sess.speakers.length === 0) {
+    if (!speakers.length) {
       const empty = document.createElement('div');
-      empty.style.cssText = 'padding:1.5rem 1.2rem;font-size:0.7rem;color:var(--mid);text-align:center;opacity:0.6;font-style:italic;';
+      empty.className = 'sessions-empty';
       empty.textContent = t('sess-no-speakers');
       list.appendChild(empty);
-    } else {
-      // Group label
-      const lbl = document.createElement('div');
-      lbl.className = 'sessions-group-label';
-      lbl.textContent = sess.name || (lang === 'es' ? 'Ponentes' : 'Speakers');
-      list.appendChild(lbl);
-
-      sess.speakers.forEach((sp, idx) => {
-        const card = document.createElement('div');
-        card.className = 'speaker-card' + (idx === activeSpeakerIdx ? ' active' : '');
-        card.dataset.idx = idx;
-        card.title = t('sess-load-tip');
-        card.setAttribute('draggable', true);
-
-        card.innerHTML = `
-          <span class="drag-handle" title="Arrastrar">⠿</span>
-          <span class="speaker-index">${idx+1}</span>
-          <div class="speaker-info">
-            <div class="speaker-name">${escHtml(sp.name || '—')}</div>
-            ${sp.title ? `<div class="speaker-title">${escHtml(sp.title)}</div>` : ''}
-          </div>
-          <span class="speaker-duration">${fmtDur(sp.min||0, sp.sec||0)}</span>
-          <button class="speaker-del" onclick="deleteSpeaker(${idx},event)" title="${lang==='es'?'Eliminar':'Delete'}">✕</button>
-        `;
-
-        // Un clic selecciona (resalta) al ponente; doble clic carga su tiempo en el timer.
-        // El resaltado se cambia in situ, sin re-renderizar, para que el doble clic
-        // llegue a la misma tarjeta en todos los navegadores.
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('.speaker-del')) return;
-          selectSpeaker(idx);
-        });
-        card.addEventListener('dblclick', (e) => {
-          if (e.target.closest('.speaker-del')) return;
-          e.preventDefault();
-          loadSpeakerTime(idx);
-        });
-
-        // Drag & drop reorder
-        card.addEventListener('dragstart', e => {
-          e.dataTransfer.setData('text/plain', idx);
-          card.classList.add('dragging');
-        });
-        card.addEventListener('dragend', () => card.classList.remove('dragging'));
-        card.addEventListener('dragover', e => {
-          e.preventDefault();
-          card.classList.add('drag-over');
-        });
-        card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
-        card.addEventListener('drop', e => {
-          e.preventDefault();
-          card.classList.remove('drag-over');
-          const fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
-          const toIdx = parseInt(card.dataset.idx);
-          if (fromIdx === toIdx) return;
-          const arr = sess.speakers;
-          const [moved] = arr.splice(fromIdx, 1);
-          arr.splice(toIdx, 0, moved);
-          if (activeSpeakerIdx === fromIdx) activeSpeakerIdx = toIdx;
-          else if (activeSpeakerIdx > fromIdx && activeSpeakerIdx <= toIdx) activeSpeakerIdx--;
-          else if (activeSpeakerIdx < fromIdx && activeSpeakerIdx >= toIdx) activeSpeakerIdx++;
-          saveSessions();
-          renderSessionsPanel();
-        });
-
-        list.appendChild(card);
-      });
     }
 
-    // Total
+    const curIdx = currentSpeakerIdx(sess);
+    const nextIdx = findNextIdx(sess);
+    const loadedIdx = sess && loadedSpeaker ? speakers.indexOf(loadedSpeaker) : -1;
+    const pendingIdx = sess && pendingSpeaker ? speakers.indexOf(pendingSpeaker) : -1;
+
+    speakers.forEach((sp, idx) => {
+      const card = document.createElement('div');
+      const cls = ['speaker-card'];
+      if (idx === loadedIdx && pendingIdx < 0) cls.push('active');
+      if (idx === pendingIdx) cls.push('pending');
+      if (idx === nextIdx && idx !== curIdx) cls.push('next');
+      if (sp.done) cls.push('done');
+      if (idx === editingIdx) cls.push('editing');
+      card.className = cls.join(' ');
+      card.dataset.idx = idx;
+      card.setAttribute('draggable', idx !== editingIdx);
+
+      let badge = '';
+      if (idx === pendingIdx) badge = t('sess-badge-pending');
+      else if (idx === loadedIdx) badge = t('sess-badge-loaded');
+      else if (idx === nextIdx) badge = t('sess-badge-next');
+      else if (sp.done) badge = t('sess-badge-done');
+
+      card.innerHTML = `
+        <div class="speaker-row">
+          <span class="drag-handle" aria-hidden="true">⠿</span>
+          <span class="speaker-index">${sp.done ? '✓' : idx+1}</span>
+          <button class="speaker-info" type="button" aria-expanded="${idx === editingIdx}" title="${escHtml(t('sess-edit-tip'))}">
+            <span class="speaker-name">${escHtml(sp.name || '—')}</span>
+            ${sp.title ? `<span class="speaker-title">${escHtml(sp.title)}</span>` : ''}
+            ${badge ? `<span class="speaker-badge">${escHtml(badge)}</span>` : ''}
+          </button>
+          <span class="speaker-duration">${fmtSecs(speakerSecs(sp))}</span>
+          <button class="speaker-load" type="button" title="${escHtml(t('sess-load-tip'))}" aria-label="${escHtml(t('sess-load-tip'))}: ${escHtml(sp.name||'')}">▶</button>
+        </div>
+        ${idx === editingIdx ? `
+        <div class="speaker-edit">
+          <input type="text" class="sess-input" data-f="name" value="${escHtml(sp.name||'')}" placeholder="${escHtml(t('sess-ph-speaker'))}" maxlength="60">
+          <input type="text" class="sess-input" data-f="title" value="${escHtml(sp.title||'')}" placeholder="${escHtml(t('sess-ph-title'))}" maxlength="80">
+          <div class="form-row">
+            <label class="sess-dur-label">${escHtml(t('sess-dur-label'))}</label>
+            <input type="text" class="sess-input sess-dur" data-f="dur" value="${fmtSecs(speakerSecs(sp))}" inputmode="numeric" placeholder="mm:ss">
+            <label class="sess-done-label"><input type="checkbox" data-f="done" ${sp.done ? 'checked' : ''}> ${escHtml(t('sess-done-label'))}</label>
+          </div>
+          <div class="form-row form-actions">
+            <button class="sess-btn" type="button" data-a="up" aria-label="${escHtml(t('sess-move-up'))}" title="${escHtml(t('sess-move-up'))}" ${idx===0?'disabled':''}>▲</button>
+            <button class="sess-btn" type="button" data-a="down" aria-label="${escHtml(t('sess-move-down'))}" title="${escHtml(t('sess-move-down'))}" ${idx===speakers.length-1?'disabled':''}>▼</button>
+            <button class="sess-btn danger" type="button" data-a="del">${escHtml(t('sess-delete-speaker'))}</button>
+            <button class="sess-btn" type="button" data-a="close">${escHtml(t('sess-done-edit'))}</button>
+          </div>
+        </div>` : ''}
+      `;
+
+      card.querySelector('.speaker-load').addEventListener('click', (e) => { e.stopPropagation(); loadSpeakerTime(idx); });
+      card.querySelector('.speaker-info').addEventListener('click', () => {
+        activeSpeakerIdx = idx;
+        editingIdx = editingIdx === idx ? null : idx;
+        renderSessionsPanel();
+        if (editingIdx === idx) {
+          const ed = document.querySelector('#sessions-list .speaker-card.editing');
+          const f = ed && ed.querySelector('input[data-f="name"]');
+          if (f) f.focus({ preventScroll: true });
+          if (ed) ed.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      });
+      // Doble clic en la tarjeta: carga, como antes
+      card.addEventListener('dblclick', (e) => {
+        if (e.target.closest('.speaker-edit, .speaker-load')) return;
+        e.preventDefault();
+        editingIdx = null;
+        loadSpeakerTime(idx);
+      });
+
+      const edit = card.querySelector('.speaker-edit');
+      if (edit) {
+        edit.addEventListener('keydown', e => {
+          if (e.code === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); editingIdx = null; renderSessionsPanel(); }
+          e.stopPropagation();
+        });
+        edit.querySelectorAll('input[data-f]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const f = inp.dataset.f;
+            if (f === 'name' || f === 'title') sp[f] = inp.value.trim();
+            if (f === 'done') sp.done = inp.checked;
+            if (f === 'dur') {
+              const secs = parseSpeakerDur(inp.value);
+              if (secs !== null) { sp.min = Math.floor(secs/60); sp.sec = secs % 60; }
+            }
+            saveSessions();
+            renderSessionsPanel();
+            if (f !== 'done') {
+              const again = document.querySelector(`#sessions-list .speaker-card.editing input[data-f="${f}"]`);
+              if (again && document.activeElement === document.body) again.blur();
+            }
+          });
+        });
+        edit.querySelectorAll('button[data-a]').forEach(btn => btn.addEventListener('click', (e) => {
+          const a = btn.dataset.a;
+          if (a === 'close') { editingIdx = null; renderSessionsPanel(); return; }
+          if (a === 'del') { editingIdx = null; deleteSpeaker(idx, e); return; }
+          const to = a === 'up' ? idx - 1 : idx + 1;
+          if (to < 0 || to >= speakers.length) return;
+          moveSpeaker(idx, to);
+          editingIdx = to;
+          renderSessionsPanel();
+        }));
+      }
+
+      // Arrastrar para reordenar (escritorio)
+      card.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', idx);
+        card.classList.add('dragging');
+      });
+      card.addEventListener('dragend', () => card.classList.remove('dragging'));
+      card.addEventListener('dragover', e => { e.preventDefault(); card.classList.add('drag-over'); });
+      card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+      card.addEventListener('drop', e => {
+        e.preventDefault();
+        card.classList.remove('drag-over');
+        const fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
+        const toIdx = parseInt(card.dataset.idx);
+        if (!Number.isFinite(fromIdx) || fromIdx === toIdx) return;
+        moveSpeaker(fromIdx, toIdx);
+        editingIdx = null;
+        renderSessionsPanel();
+      });
+
+      list.appendChild(card);
+    });
+
+    // Pie: siguiente ponente, publicar y total
+    const btnNext = document.getElementById('btn-next-speaker');
+    btnNext.disabled = nextIdx < 0;
+    btnNext.textContent = nextIdx < 0
+      ? t('sess-no-next')
+      : t('sess-next') + ' ' + (speakers[nextIdx].name || '—');
+    const pubSp = publishTarget(sess);
+    const btnPub = document.getElementById('btn-publicar');
+    btnPub.textContent = t('sess-publish') + (pubSp ? ': ' + (pubSp.name || '—') : '');
+    btnPub.disabled = !pubSp;
+    const total = speakers.reduce((a, sp) => a + speakerSecs(sp), 0);
+    const left  = speakers.reduce((a, sp) => a + (sp.done ? 0 : speakerSecs(sp)), 0);
     document.getElementById('total-time-display').textContent =
-      sess ? totalDuration(sess.speakers) : '00:00';
+      `${t('sess-total')} ${fmtSecs(total)} · ${t('sess-left')} ${fmtSecs(left)}`;
 
     // Si el ponente cargado ya no existe (borrado, otra sesión...), vuelve «CUENTA ATRÁS»
     updateModeLabel();
+  }
+
+  // Ponente que se publica: el seleccionado o, si no hay, el del temporizador
+  function publishTarget(sess) {
+    if (!sess) return null;
+    if (activeSpeakerIdx !== null && sess.speakers[activeSpeakerIdx]) return sess.speakers[activeSpeakerIdx];
+    const ci = currentSpeakerIdx(sess);
+    return ci >= 0 ? sess.speakers[ci] : null;
+  }
+
+  function moveSpeaker(fromIdx, toIdx) {
+    const sess = getActiveSession();
+    if (!sess) return;
+    const arr = sess.speakers;
+    const [moved] = arr.splice(fromIdx, 1);
+    arr.splice(toIdx, 0, moved);
+    if (activeSpeakerIdx === fromIdx) activeSpeakerIdx = toIdx;
+    else if (activeSpeakerIdx > fromIdx && activeSpeakerIdx <= toIdx) activeSpeakerIdx--;
+    else if (activeSpeakerIdx < fromIdx && activeSpeakerIdx >= toIdx) activeSpeakerIdx++;
+    saveSessions();
+  }
+
+  // Siguiente ponente: marca el actual como hecho y carga el siguiente.
+  // Con el contador en marcha pide confirmación y lo detiene.
+  function nextSpeaker() {
+    const sess = getActiveSession();
+    if (!sess) return;
+    const ni = findNextIdx(sess);
+    if (ni < 0) return;
+    if (running) {
+      const msg = lang === 'es'
+        ? '¿Pasar al siguiente ponente? Se detiene el contador actual.'
+        : 'Move to the next speaker? The current count will stop.';
+      if (!confirm(msg)) return;
+    }
+    const ci = currentSpeakerIdx(sess);
+    if (ci >= 0) sess.speakers[ci].done = true;
+    if (running) pauseTimer();
+    editingIdx = null;
+    loadSpeakerTime(ni);
+    if (!running && pendingSpeaker) resetTimer();
+    saveSessions();
+    renderSessionsPanel();
+  }
+
+  function resetSessionProgress() {
+    const sess = getActiveSession();
+    if (!sess) return;
+    sess.speakers.forEach(sp => { delete sp.done; });
+    saveSessions();
+    renderSessionsPanel();
+  }
+
+  // ── Menú ⋯ de la sesión ──
+  function toggleSessMenu(e) {
+    e.stopPropagation();
+    const m = document.getElementById('sess-menu');
+    const show = !m.classList.contains('show');
+    m.classList.toggle('show', show);
+    document.getElementById('btn-sess-menu').setAttribute('aria-expanded', String(show));
+  }
+  function closeSessMenu() {
+    const m = document.getElementById('sess-menu');
+    if (!m.classList.contains('show')) return false;
+    m.classList.remove('show');
+    document.getElementById('btn-sess-menu').setAttribute('aria-expanded', 'false');
+    return true;
+  }
+  document.addEventListener('click', (e) => {
+    const w = document.getElementById('sess-menu-wrap');
+    if (w && !w.contains(e.target)) closeSessMenu();
+  });
+  function sessMenuAction(a) {
+    closeSessMenu();
+    if (a === 'new')    newSession();
+    if (a === 'dup')    duplicateCurrentSession();
+    if (a === 'rename') startRenameSession();
+    if (a === 'reset')  resetSessionProgress();
+    if (a === 'export') exportSession();
+    if (a === 'import') triggerImport();
+    if (a === 'backup') exportAllSessions();
+    if (a === 'delete') deleteCurrentSession();
+  }
+
+  // ── Renombrar la sesión en el sitio ──
+  function startRenameSession() {
+    if (!getActiveSession()) return;
+    renamingSession = true;
+    renderSessionsPanel();
+    const ni = document.getElementById('input-session-name');
+    setTimeout(() => { ni.focus(); ni.select(); }, 30);
+  }
+  function finishRenameSession(commit) {
+    if (!renamingSession) return;
+    renamingSession = false;
+    if (commit) saveSession(); else renderSessionsPanel();
+  }
+
+  // ── Formulario de alta plegable ──
+  function toggleAddForm(show) {
+    document.getElementById('sessions-panel').classList.toggle('adding', show);
+    if (show) setTimeout(() => document.getElementById('new-speaker-name').focus(), 30);
   }
 
   function escHtml(str) {
@@ -4029,10 +4385,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     activeSpeakerIdx = null;
     saveSessions();
     renderSessionsPanel();
-    setTimeout(() => {
-      const ni = document.getElementById('input-session-name');
-      ni.focus(); ni.select();
-    }, 50);
+    startRenameSession();
   }
 
   function saveSession() {
@@ -4058,10 +4411,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     activeSpeakerIdx = null;
     saveSessions();
     renderSessionsPanel();
-    setTimeout(() => {
-      const ni = document.getElementById('input-session-name');
-      ni.focus(); ni.select();
-    }, 50);
+    startRenameSession();
   }
 
   function deleteCurrentSession() {
@@ -4103,8 +4453,9 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
 
     const name  = document.getElementById('new-speaker-name').value.trim();
     const title = document.getElementById('new-speaker-title').value.trim();
-    const min   = parseInt(document.getElementById('new-speaker-min').value) || 0;
-    const sec   = parseInt(document.getElementById('new-speaker-sec').value) || 0;
+    const durSecs = parseSpeakerDur(document.getElementById('new-speaker-dur').value) || 0;
+    const min   = Math.floor(durSecs / 60);
+    const sec   = durSecs % 60;
 
     if (!name && !title && min === 0 && sec === 0) return;
 
@@ -4116,6 +4467,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     document.getElementById('new-speaker-title').value = '';
 
     renderSessionsPanel();
+    document.getElementById('new-speaker-name').focus();
     // Scroll to bottom
     const wrap = document.getElementById('sessions-list-wrap');
     wrap.scrollTop = wrap.scrollHeight;
@@ -4259,27 +4611,15 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
 
   // ── i18n for sessions panel ───────────────────────────
   function updateSessionsI18n(l) {
-    document.getElementById('sessions-title').textContent = i18n[l]['sess-panel-title'];
-    document.getElementById('btn-sessions-label').textContent = i18n[l]['sess-btn-sessions-label'];
-    document.getElementById('btn-sessions').title = i18n[l]['sess-btn-sessions-label'];
-    document.getElementById('btn-sessions').setAttribute('aria-label', i18n[l]['sess-btn-sessions-label']);
-    document.getElementById('input-session-name').placeholder = i18n[l]['sess-session-placeholder'];
-    document.querySelector('[data-i18n-sess="btn-save"]').textContent    = i18n[l]['sess-btn-save'];
-    document.querySelector('[data-i18n-sess="btn-duplicate"]').textContent = i18n[l]['sess-btn-duplicate'];
-    document.querySelector('[data-i18n-sess="btn-new"]').textContent     = i18n[l]['sess-btn-new'];
-    document.querySelector('[data-i18n-sess="btn-delete-sess"]').textContent = i18n[l]['sess-btn-delete-sess'];
-    document.getElementById('add-speaker-form-title').textContent        = i18n[l]['sess-form-title'];
-    document.getElementById('new-speaker-name').placeholder  = i18n[l]['sess-ph-speaker'];
-    document.getElementById('new-speaker-title').placeholder = i18n[l]['sess-ph-title'];
-    document.querySelector('[data-i18n-sess="min-sec-label"]').textContent = i18n[l]['sess-min-sec-label'];
-    document.getElementById('btn-add-speaker').textContent   = i18n[l]['sess-btn-add'];
-    document.querySelector('[data-i18n-sess="total-label"]').textContent = i18n[l]['sess-total-label'];
-    document.querySelector('[data-i18n-sess="btn-export"]').textContent  = i18n[l]['sess-btn-export'];
-    document.querySelector('[data-i18n-sess="btn-import"]').textContent  = i18n[l]['sess-btn-import'];
-    document.querySelector('[data-i18n-sess="btn-export-all"]').textContent = i18n[l]['sess-btn-export-all'];
-    document.getElementById('btn-publicar').textContent = i18n[l]['sess-btn-publicar'];
+    const tr = k => i18n[l]['sess-' + k] || '';
+    document.getElementById('btn-sessions-label').textContent = tr('btn-sessions-label');
+    document.getElementById('btn-sessions').title = tr('btn-sessions-label');
+    document.getElementById('btn-sessions').setAttribute('aria-label', tr('btn-sessions-label'));
+    document.querySelectorAll('#sessions-panel [data-sk]').forEach(el => { el.textContent = tr(el.dataset.sk); });
+    document.querySelectorAll('#sessions-panel [data-sk-ph]').forEach(el => { el.placeholder = tr(el.dataset.skPh); });
+    document.querySelectorAll('#sessions-panel [data-sk-label]').forEach(el => { el.setAttribute('aria-label', tr(el.dataset.skLabel)); el.title = tr(el.dataset.skLabel); });
     renderSessionSwitcher();
-    if (sessionsPanelOpen) renderSessionsPanel();
+    renderSessionsPanel();
   }
 
   // Hook into setLang
@@ -4290,7 +4630,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
   };
 
   // Add-speaker form: Enter key support
-  ['new-speaker-name','new-speaker-title','new-speaker-min','new-speaker-sec'].forEach(id => {
+  ['new-speaker-name','new-speaker-title','new-speaker-dur'].forEach(id => {
     document.getElementById(id).addEventListener('keydown', e => {
       if (e.code === 'Enter') { e.preventDefault(); addSpeaker(); }
       e.stopPropagation();
@@ -4298,9 +4638,10 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
   });
 
   document.getElementById('input-session-name').addEventListener('keydown', e => {
-    if (e.code === 'Enter') { e.preventDefault(); saveSession(); }
+    if (e.code === 'Enter') { e.preventDefault(); finishRenameSession(true); }
     e.stopPropagation();
   });
+  document.getElementById('input-session-name').addEventListener('blur', () => finishRenameSession(true));
 
   // ── VISTAS ESCENARIO / AUDIENCE ───────────────────────
   // Comunicación via localStorage + storage event
@@ -4350,7 +4691,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
 
   function publishToAudience() {
     const sess = getActiveSession();
-    const sp   = sess && activeSpeakerIdx !== null ? sess.speakers[activeSpeakerIdx] : null;
+    const sp   = publishTarget(sess);
     localStorage.setItem(LS_AUDIENCE, JSON.stringify({
       type: 'speaker',
       name:    sp ? sp.name  : '',

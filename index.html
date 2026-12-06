@@ -1858,6 +1858,11 @@ body:not(.zz) .help-section strong { font-weight: 700; }
 }
 @media (pointer: coarse) {
   body:not(.zz) button:active { transform: none; }
+  /* Objetivos táctiles ≥44 px */
+  body:not(.zz) .lang-btn { min-width: 44px; }
+  body:not(.zz) #btn-alerts-toggle { min-height: 44px; }
+  body:not(.zz) #undo-toast-btn { min-width: 44px; min-height: 44px; }
+  body:not(.zz) #alerts input.alert-color-dot { width: 2.25rem; height: 2.25rem; min-width: 2.25rem; }
 }
 
 @media (max-width: 500px) {
@@ -1875,6 +1880,10 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   #view-buttons { left: var(--edge-l); justify-content: flex-end; flex-wrap: wrap; gap: 0.3rem; }
   body:not(.zz) .btn-view { letter-spacing: 0.02em; padding: 0 0.45rem; }
   #credit { position: static; padding: 0 1rem 1rem; }
+  /* Texto legible en móvil: nada por debajo de 12 px (11 px los créditos) */
+  body:not(.zz) #config label, body:not(.zz) #alerts label,
+  body:not(.zz) .mode-btn, body:not(.zz) .sess-btn, body:not(.zz) .btn-view { font-size: 12px; }
+  body:not(.zz) #credit, body:not(.zz) #credit a { font-size: 11px; }
 }
 </style>
 </head>

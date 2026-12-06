@@ -1911,8 +1911,8 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   <div id="shortcuts">
     <div class="shortcut"><span class="key">Space</span> <span data-i18n="sc-startstop">iniciar / pausar</span></div>
     <div class="shortcut"><span class="key">R</span> <span data-i18n="sc-reset">reset</span></div>
-    <div class="shortcut"><span class="key">M</span> <span data-i18n="sc-addmin">+1 min</span></div>
-    <div class="shortcut"><span class="key">S</span> <span data-i18n="sc-sub30">−30 seg</span></div>
+    <div class="shortcut"><span class="key">M</span> <span id="sc-add-step">+1 min</span></div>
+    <div class="shortcut"><span class="key">S</span> <span id="sc-sub-step">−30 seg</span></div>
     <div class="shortcut"><span class="key">T</span> <span data-i18n="sc-edittime">editar tiempo</span></div>
     <div class="shortcut"><span class="key">B</span> <span data-i18n="sc-blackout">blackout</span></div>
     <div class="shortcut"><span class="key">C</span> <span data-i18n="sc-clean">modo limpio</span></div>
@@ -1941,10 +1941,10 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   <div id="message-display" aria-live="polite"></div>
   <div id="controls">
     <button class="primary state-start" id="btn-startstop" onclick="toggleTimer()"></button>
-    <button class="state-red" onclick="resetTimer()" data-i18n="btn-reset">Reset</button>
+    <button class="state-red" onclick="requestReset()" data-i18n="btn-reset">Reset</button>
     <button id="btn-pause" class="state-yellow" onclick="pauseTimer()" style="display:none" data-i18n="btn-pause"></button>
-    <button onclick="subtractThirty()" data-i18n="btn-sub30">−30 seg</button>
-    <button onclick="addMinute()" data-i18n="btn-addmin">+1 min</button>
+    <button id="btn-sub-step" onclick="subtractThirty()">−30 seg</button>
+    <button id="btn-add-step" onclick="addMinute()">+1 min</button>
     <button id="btn-blackout" onclick="toggleBlackout()" data-i18n="btn-blackout" aria-pressed="false">Blackout</button>
   </div>
   <div id="message-area">
@@ -1981,6 +1981,11 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       <label class="lbl-danger" data-i18n="alert-danger">Alerta final (min)</label>
       <input type="color" id="color-danger" class="alert-color-dot" value="#FF6363" title="Color de la alerta final" aria-label="Color de la alerta final">
       <input type="number" id="input-danger" value="1" min="0" max="99">
+    </div>
+    <div class="alert-row" id="steps-row">
+      <label class="lbl-steps" data-i18n="steps-label">Ajuste (seg)</label>
+      <input type="number" id="input-step-minus" value="30" min="1" max="600" aria-label="Paso del botón −">
+      <input type="number" id="input-step-plus" value="60" min="1" max="600" aria-label="Paso del botón +">
     </div>
     <div class="alert-row" id="alerts-toggle-row">
       <label class="lbl-alerts-toggle" data-i18n="alert-toggle">Alertas</label>
@@ -2507,6 +2512,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       'sc-reset':      'reset',
       'sc-addmin':     '+1 min',
       'sc-sub30':      '−30 seg',
+      'steps-label':   'Ajuste (seg)',
       'sc-edittime':   'editar tiempo',
       'esc-opt-full':    'Vista completa',
       'esc-opt-numbers': 'Solo números',
@@ -2582,6 +2588,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       'sc-reset':      'reset',
       'sc-addmin':     '+1 min',
       'sc-sub30':      '−30 sec',
+      'steps-label':   'Step (sec)',
       'sc-edittime':   'edit time',
       'esc-opt-full':    'Full view',
       'esc-opt-numbers': 'Numbers only',
@@ -2652,6 +2659,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
       const key = el.getAttribute('data-i18n');
       if (i18n[l][key]) el.textContent = i18n[l][key];
     });
+    applyStepLabels();
 
     // Elementos dinámicos que dependen del estado actual
     document.getElementById('message-input').placeholder = i18n[l]['placeholder-msg'];
@@ -2779,6 +2787,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     document.body.classList.toggle('clean', cleanMode);
     btnClean.classList.toggle('active', cleanMode);
     btnClean.setAttribute('aria-pressed', String(cleanMode));
+    setTimeout(fitDisplay, 50);
   }
 
   function toggleBlackout() {
@@ -3017,12 +3026,83 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     }
   }
 
+  // ── Pasos de ajuste (botones −/+) configurables ───────
+  const STEPS_KEY = 'tatimer_steps';
+  let stepMinus = 30; // segundos que resta el botón −
+  let stepPlus  = 60; // segundos que suma el botón +
+  function fmtStep(sec) {
+    const u = lang === 'es' ? 'seg' : 'sec';
+    return sec % 60 === 0 ? (sec / 60) + ' min' : sec + ' ' + u;
+  }
+  function applyStepLabels() {
+    document.getElementById('btn-sub-step').textContent = '−' + fmtStep(stepMinus);
+    document.getElementById('btn-add-step').textContent = '+' + fmtStep(stepPlus);
+    document.getElementById('sc-sub-step').textContent  = '−' + fmtStep(stepMinus);
+    document.getElementById('sc-add-step').textContent  = '+' + fmtStep(stepPlus);
+    document.getElementById('input-step-minus').value = stepMinus;
+    document.getElementById('input-step-plus').value  = stepPlus;
+  }
+  function loadSteps() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STEPS_KEY) || 'null');
+      const m = Number(s && s.minus), p = Number(s && s.plus);
+      if (Number.isInteger(m) && m >= 1 && m <= 600) stepMinus = m;
+      if (Number.isInteger(p) && p >= 1 && p <= 600) stepPlus = p;
+    } catch (_) {}
+  }
+  function onStepsChange() {
+    const ok = v => Number.isInteger(v) && v >= 1 && v <= 600;
+    const m = parseInt(document.getElementById('input-step-minus').value, 10);
+    const p = parseInt(document.getElementById('input-step-plus').value, 10);
+    if (ok(m)) stepMinus = m;
+    if (ok(p)) stepPlus = p;
+    try { localStorage.setItem(STEPS_KEY, JSON.stringify({ minus: stepMinus, plus: stepPlus })); } catch (_) {}
+    applyStepLabels();
+  }
+
+  // ── Reset con confirmación si hay tiempo que perder ───
+  function requestReset() {
+    if (running || elapsed > 0) {
+      const msg = lang === 'es'
+        ? '¿Reiniciar el temporizador? Se perderá el tiempo actual.'
+        : 'Reset the timer? The current time will be lost.';
+      if (!confirm(msg)) return;
+    }
+    resetTimer();
+  }
+
+  // ── Reloj ajustado al tamaño de la ventana ────────────
+  let fitLen = -1;
+  function fitDisplay() {
+    if (!display) return;
+    const targets = [display, displayEdit];
+    targets.forEach(el => { el.style.transition = 'none'; el.style.fontSize = '100px'; });
+    const range = document.createRange();
+    range.selectNodeContents(display);
+    const textW = range.getBoundingClientRect().width;
+    if (textW > 0) {
+      let maxW = window.innerWidth * (cleanMode ? 0.96 : 0.9);
+      // En modo normal, el reloj no debe pasar por debajo del panel de alertas (fijo a la derecha)
+      const alertsEl = document.getElementById('alerts');
+      if (!cleanMode && alertsEl) {
+        const ar = alertsEl.getBoundingClientRect();
+        if (ar.width > 0) maxW = Math.min(maxW, Math.max(window.innerWidth * 0.45, 2 * (ar.left - window.innerWidth / 2) - 40));
+      }
+      const maxH = window.innerHeight * (cleanMode ? 0.9  : 0.5);
+      const px = Math.min(100 * maxW / textW, maxH / 0.9); // 0.9 = line-height
+      const size = Math.max(24, Math.min(px, 1400)) + 'px';
+      targets.forEach(el => { el.style.fontSize = size; });
+    }
+    targets.forEach(el => { el.style.transition = ''; });
+    fitLen = display.textContent.length;
+  }
+
   function addMinute() {
     if (mode === 'countdown' || mode === 'untiltime') {
-      totalSeconds += 60;
+      totalSeconds += stepPlus;
       updateDisplay();
     } else if (mode === 'countup') {
-      elapsed += 60;
+      elapsed += stepPlus;
       if (running) { tickAnchorWallClock = Date.now(); tickAnchorElapsed = elapsed; }
       updateDisplay();
     }
@@ -3030,10 +3110,10 @@ body:not(.zz) .help-section strong { font-weight: 700; }
 
   function subtractThirty() {
     if (mode === 'countdown' || mode === 'untiltime') {
-      totalSeconds = Math.max(elapsed + 1, totalSeconds - 30);
+      totalSeconds = Math.max(elapsed + 1, totalSeconds - stepMinus);
       updateDisplay();
     } else if (mode === 'countup') {
-      elapsed = Math.max(0, elapsed - 30);
+      elapsed = Math.max(0, elapsed - stepMinus);
       if (running) { tickAnchorWallClock = Date.now(); tickAnchorElapsed = elapsed; }
       updateDisplay();
     }
@@ -3183,7 +3263,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
     if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
 
     if (e.code === 'Space') { e.preventDefault(); running ? pauseTimer() : toggleTimer(); }
-    if (e.code === 'KeyR')  resetTimer();
+    if (e.code === 'KeyR')  requestReset();
     if (e.code === 'KeyM')  addMinute();
     if (e.code === 'KeyS')  subtractThirty();
     if (e.code === 'KeyB')  toggleBlackout();
@@ -4130,6 +4210,7 @@ body:not(.zz) .help-section strong { font-weight: 700; }
   loadSessions();
 
   // ── INIT ──────────────────────────────────────────────
+  loadSteps();
   setLang('es');
   updateSessionsI18n('es');
   resetTimer();
@@ -4144,6 +4225,13 @@ body:not(.zz) .help-section strong { font-weight: 700; }
 
   document.getElementById('input-warning').addEventListener('input', () => { updateSegments(); });
   document.getElementById('input-danger').addEventListener('input',  () => { updateSegments(); });
+  document.getElementById('input-step-minus').addEventListener('change', onStepsChange);
+  document.getElementById('input-step-plus').addEventListener('change', onStepsChange);
+  new MutationObserver(() => { if (display.textContent.length !== fitLen) fitDisplay(); })
+    .observe(display, { childList: true, characterData: true, subtree: true });
+  window.addEventListener('resize', fitDisplay);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDisplay);
+  fitDisplay();
 
   document.getElementById('color-warning').addEventListener('input', (e) => saveAlertColor('warning', e.target.value));
   document.getElementById('color-danger').addEventListener('input',  (e) => saveAlertColor('danger',  e.target.value));

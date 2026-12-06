@@ -68,6 +68,8 @@ Está disponible online sin instalación y también funciona descargando `index.
 - 💬 **Mensajes al ponente** en pantalla en tiempo real, visibles también en la vista Escenario.
 - 🕐 **Reloj de hora actual** en la vista Escenario, activable desde el operador.
 - 🧹 **Modo limpio** — solo el contador y la barra de progreso a tamaño máximo.
+- 📐 **Reloj ajustado a la ventana** — el número crece o se reduce con el tamaño de la ventana, sin tapar el panel de alertas.
+- ⚙️ **Pasos de ajuste configurables** — elige cuántos segundos suman y restan los botones `+` y `−` (por defecto +1 min y −30 seg).
 - ⬛ **Blackout** — pantalla negra completa; el contador sigue corriendo por debajo.
 - 🌙 **Tema oscuro / claro** y selector de idioma **ES / EN**.
 - 🔗 **Control por URL** para integración con QLab u otras herramientas de show control.
@@ -93,7 +95,7 @@ Abre [javitatay.github.io/Tatimer](https://javitatay.github.io/Tatimer/) en Safa
 2. Ábrelo en Safari o Chrome.
 3. Arrastra la ventana al monitor del ponente.
 
-Un service worker propio (`sw.js`) cachea la aplicación en la primera carga, así que funciona completamente offline desde la segunda vez que se abre, tanto en local como servida. También se puede instalar como aplicación (PWA) desde el navegador para tenerla como icono independiente. Las fuentes de Google Fonts se cargan con fuentes del sistema como alternativa si no hay conexión.
+Un service worker propio (`sw.js`) guarda una copia de la aplicación. Con conexión, cada carga trae la última versión publicada; sin conexión, se usa la copia guardada, así que funciona offline desde la segunda vez que se abre, tanto en local como servida. También se puede instalar como aplicación (PWA) desde el navegador para tenerla como icono independiente. Las fuentes (Inter y Bebas Neue) van embebidas en el propio archivo, así que no dependen de Google Fonts ni de internet.
 
 ---
 
@@ -215,13 +217,14 @@ Backup completo (lo que genera `⬇ Backup`), con varias sesiones dentro:
 | Preaviso (min) | Panel derecho | Minutos restantes para activar el primer aviso. El círculo de color junto a la etiqueta personaliza el tono. |
 | Alerta final (min) | Panel derecho | Minutos restantes para activar el segundo aviso, más cerca del final. El círculo de color junto a la etiqueta personaliza el tono. |
 | Alertas ON / OFF | Panel derecho | Activa o desactiva todas las alertas globalmente |
+| Ajuste (seg) | Panel derecho | Paso en segundos de los botones − y +. Por defecto 30 y 60. Se guarda en el navegador. |
 | ES / EN | Panel derecho | Cambia el idioma de la interfaz |
 | ◐ | Panel derecho | Alterna entre tema oscuro y tema claro |
 | Iniciar / Reanudar | Centro inferior | Arranca o reanuda el contador. Verde mientras no ha arrancado nunca (Iniciar); verde azulado/teal, un tono distinto, en cuanto hay algo que reanudar (Reanudar) — así se distinguen de un vistazo aunque ocupen el mismo botón. |
-| Reset | Centro inferior | Vuelve al estado inicial. En rojo. |
+| Reset | Centro inferior | Vuelve al estado inicial. En rojo. Pide confirmación si el contador está en marcha o tiene tiempo consumido. |
 | Pausar | Centro inferior | Pausa sin perder el tiempo. Solo visible mientras corre, en ámbar. |
-| −30 seg | Centro inferior | Resta 30 segundos al tiempo |
-| +1 min | Centro inferior | Añade 1 minuto al tiempo |
+| −30 seg | Centro inferior | Resta el paso configurado (30 segundos por defecto). Ver «Ajuste (seg)». |
+| +1 min | Centro inferior | Añade el paso configurado (1 minuto por defecto). Ver «Ajuste (seg)». |
 | Blackout | Centro inferior | Cubre la pantalla con negro. El contador sigue corriendo. |
 | 🕐 | Esquina inferior derecha | Activa / desactiva el reloj de hora en la vista Escenario |
 | Escenario | Esquina inferior derecha | Abre / enfoca la vista Escenario |
@@ -236,9 +239,9 @@ Backup completo (lo que genera `⬇ Backup`), con varias sesiones dentro:
 | Tecla | Acción |
 |---|---|
 | `Space` | Iniciar / Pausar |
-| `R` | Reset |
-| `M` | +1 minuto |
-| `S` | −30 segundos |
+| `R` | Reset (con confirmación si hay tiempo en curso) |
+| `M` | + paso configurado (1 minuto por defecto) |
+| `S` | − paso configurado (30 segundos por defecto) |
 | `T` | Editar tiempo directamente (también con clic en el número) |
 | `B` | Blackout |
 | `C` | Modo limpio / vista completa |
@@ -297,7 +300,7 @@ El botón *Blackout* (o la tecla `B`) cubre toda la pantalla con negro. El conta
 
 ## 🧹 Modo limpio
 
-El botón de maximizar (esquina inferior derecha) oculta todos los controles y muestra únicamente el contador y la barra de progreso a tamaño máximo. El panel de sesiones y los botones de vistas también se ocultan en este modo. Útil cuando el monitor del ponente está cerca del público. La tecla `C` hace lo mismo.
+El botón de maximizar (esquina inferior derecha) oculta todos los controles y muestra únicamente el contador y la barra de progreso a tamaño máximo. El panel de sesiones y los botones de vistas también se ocultan en este modo. Útil cuando el monitor del ponente está cerca del público. La tecla `C` hace lo mismo. El número se ajusta a la altura disponible y ocupa casi toda la ventana.
 
 ---
 
@@ -346,7 +349,7 @@ https://javitatay.github.io/Tatimer/?view=escenario&display=numbers&size=150&opa
 
 Tatimer es una aplicación web autocontenida en `index.html`, sin dependencias externas ni framework. La persistencia y la comunicación entre ventanas se hacen con `localStorage`, por lo que funciona igual servido (GitHub Pages) o en local (`file://`).
 
-Incluye un service worker (`sw.js`, estrategia stale-while-revalidate) y un `manifest.json` para funcionamiento offline real e instalación como PWA. Ambos son opcionales: si el navegador no los soporta o el archivo se abre desde un contexto no seguro (`file://`, `content://`), la aplicación funciona igual, simplemente sin esa capa de caché adicional.
+Incluye un service worker (`sw.js`: red primero para el documento, con caché de respaldo, y stale-while-revalidate para el resto de assets; al publicar cambios grandes, sube `CACHE_NAME`) y un `manifest.json` para funcionamiento offline real e instalación como PWA. Ambos son opcionales: si el navegador no los soporta o el archivo se abre desde un contexto no seguro (`file://`, `content://`), la aplicación funciona igual, simplemente sin esa capa de caché adicional.
 
 Cuida accesibilidad de teclado (`:focus-visible`, `aria-pressed`/`aria-expanded` en los toggles, focus trap en el panel de sesiones) y contraste WCAG AA en ambos temas.
 
@@ -489,6 +492,8 @@ It is available online with no installation, and it also works by downloading `i
 - 💬 **Messages to the speaker** shown on screen in real time, also visible in the Stage view.
 - 🕐 **Current-time clock** in the Stage view, switchable from the operator.
 - 🧹 **Clean mode** — only the counter and the progress bar at maximum size.
+- 📐 **Clock fitted to the window** — the number grows or shrinks with the window size, without covering the alerts panel.
+- ⚙️ **Configurable adjustment steps** — choose how many seconds the `+` and `−` buttons add and subtract (default +1 min and −30 sec).
 - ⬛ **Blackout** — full black screen; the counter keeps running underneath.
 - 🌙 **Dark / light theme** and an **ES / EN** language selector.
 - 🔗 **URL control** for integration with QLab or other show control tools.
@@ -514,7 +519,7 @@ Open [javitatay.github.io/Tatimer](https://javitatay.github.io/Tatimer/) in Safa
 2. Open it in Safari or Chrome.
 3. Drag the window to the speaker's monitor.
 
-A dedicated service worker (`sw.js`) caches the application on first load, so it works fully offline from the second time it is opened, both locally and when served. It can also be installed as an application (PWA) from the browser to have it as a standalone icon. Google Fonts are loaded with system fonts as a fallback when there is no connection.
+A dedicated service worker (`sw.js`) keeps a copy of the application. When online, each load fetches the latest published version; when offline, the saved copy is used, so it works offline from the second time it is opened, both locally and when served. It can also be installed as an application (PWA) from the browser to have it as a standalone icon. The fonts (Inter and Bebas Neue) are embedded in the file itself, so they do not depend on Google Fonts or the internet.
 
 ---
 
@@ -636,13 +641,14 @@ Full backup (what `⬇ Backup` generates), with several sessions inside:
 | Early alert (min) | Right panel | Minutes remaining to trigger the first warning. The coloured circle next to the label customises the hue. |
 | Final alert (min) | Right panel | Minutes remaining to trigger the second warning, closer to the end. The coloured circle next to the label customises the hue. |
 | Alerts ON / OFF | Right panel | Enables or disables all alerts globally |
+| Step (sec) | Right panel | Step in seconds for the − and + buttons. Defaults 30 and 60. Saved in the browser. |
 | ES / EN | Right panel | Changes the interface language |
 | ◐ | Right panel | Toggles between dark and light theme |
 | Start / Resume | Bottom centre | Starts or resumes the counter. Green while it has never been started (Start); teal, a different shade, as soon as there is something to resume (Resume) — so they can be told apart at a glance even though they share the same button. |
-| Reset | Bottom centre | Returns to the initial state. In red. |
+| Reset | Bottom centre | Returns to the initial state. In red. Asks for confirmation if the counter is running or has elapsed time. |
 | Pause | Bottom centre | Pauses without losing time. Only visible while running, in amber. |
-| −30 sec | Bottom centre | Subtracts 30 seconds from the time |
-| +1 min | Bottom centre | Adds 1 minute to the time |
+| −30 sec | Bottom centre | Subtracts the configured step (30 seconds by default). See “Step (sec)”. |
+| +1 min | Bottom centre | Adds the configured step (1 minute by default). See “Step (sec)”. |
 | Blackout | Bottom centre | Covers the screen with black. The counter keeps running. |
 | 🕐 | Bottom-right corner | Switches the clock on / off in the Stage view |
 | Stage | Bottom-right corner | Opens / focuses the Stage view |
@@ -657,9 +663,9 @@ Full backup (what `⬇ Backup` generates), with several sessions inside:
 | Key | Action |
 |---|---|
 | `Space` | Start / Pause |
-| `R` | Reset |
-| `M` | +1 minute |
-| `S` | −30 seconds |
+| `R` | Reset (with confirmation if time is in progress) |
+| `M` | + configured step (1 minute by default) |
+| `S` | − configured step (30 seconds by default) |
 | `T` | Edit time directly (also by clicking the number) |
 | `B` | Blackout |
 | `C` | Clean mode / full view |
@@ -718,7 +724,7 @@ The *Blackout* button (or the `B` key) covers the whole screen with black. The c
 
 ## 🧹 Clean mode
 
-The maximise button (bottom-right corner) hides all controls and shows only the counter and the progress bar at maximum size. The sessions panel and the view buttons are also hidden in this mode. Useful when the speaker's monitor is close to the audience. The `C` key does the same.
+The maximise button (bottom-right corner) hides all controls and shows only the counter and the progress bar at maximum size. The sessions panel and the view buttons are also hidden in this mode. Useful when the speaker's monitor is close to the audience. The `C` key does the same. The number fits the available height and fills almost the whole window.
 
 ---
 
@@ -767,7 +773,7 @@ https://javitatay.github.io/Tatimer/?view=escenario&display=numbers&size=150&opa
 
 Tatimer is a self-contained web application in `index.html`, with no external dependencies or framework. Persistence and communication between windows are done with `localStorage`, so it works the same when served (GitHub Pages) or locally (`file://`).
 
-It includes a service worker (`sw.js`, stale-while-revalidate strategy) and a `manifest.json` for real offline operation and PWA installation. Both are optional: if the browser doesn't support them or the file is opened from an insecure context (`file://`, `content://`), the application works just the same, simply without that extra caching layer.
+It includes a service worker (`sw.js`: network-first for the document with a cache fallback, stale-while-revalidate for the other assets; when shipping large changes, bump `CACHE_NAME`) and a `manifest.json` for real offline operation and PWA installation. Both are optional: if the browser doesn't support them or the file is opened from an insecure context (`file://`, `content://`), the application works just the same, simply without that extra caching layer.
 
 It takes care of keyboard accessibility (`:focus-visible`, `aria-pressed`/`aria-expanded` on the toggles, focus trap in the sessions panel) and WCAG AA contrast in both themes.
 

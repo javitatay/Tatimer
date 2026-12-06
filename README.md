@@ -34,6 +34,7 @@ Temporizador standalone con gestión de sesiones (ponentes, tiempos y títulos d
 - [🖥️ Vistas adicionales](#️-vistas-adicionales)
 - [📋 Panel de sesiones](#-panel-de-sesiones)
 - [🎛️ Controles en pantalla](#️-controles-en-pantalla)
+- [📱 Móvil y tablet](#-móvil-y-tablet)
 - [⌨️ Atajos de teclado](#️-atajos-de-teclado)
 - [⏲️ Modos](#️-modos)
 - [📊 Barra de progreso](#-barra-de-progreso)
@@ -68,6 +69,7 @@ Está disponible online sin instalación y también funciona descargando `index.
 - 💬 **Mensajes al ponente** en pantalla en tiempo real, visibles también en la vista Escenario.
 - 🕐 **Reloj de hora actual** en la vista Escenario, activable desde el operador.
 - 🎯 **Interfaz centrada en el directo** — a la vista solo el número y los controles del show; la configuración va en Ajustes (`G`), el modo en un menú sobre el número y las vistas en **Salidas**.
+- 📱 **Versión para móvil y tablet** — en vertical, controles grandes abajo al alcance del pulgar; en horizontal, modo ponente con solo el número (un toque muestra los controles).
 - 🧹 **Modo limpio** — solo el contador y la barra de progreso a tamaño máximo.
 - 📐 **Reloj ajustado a la ventana** — el número crece o se reduce con el tamaño de la ventana, sin tapar el panel de alertas.
 - ⚙️ **Pasos de ajuste configurables** — elige cuántos segundos suman y restan los botones `+` y `−` (por defecto +1 min y −30 seg).
@@ -204,6 +206,18 @@ Backup completo (lo que genera `⬇ Backup`), con varias sesiones dentro:
 ```
 
 `↑ JSON` acepta cualquiera de los dos formatos anteriores, un array de sesiones sin envoltura de backup, o un array plano de ponentes sin envoltura de sesión (formato heredado). La importación siempre **añade** sesiones nuevas — nunca sobrescribe lo que ya tienes.
+
+---
+
+## 📱 Móvil y tablet
+
+Tatimer se adapta a la pantalla sin instalar nada:
+
+- **Móvil en vertical** — arriba, *Sesiones*, modo limpio, Ajustes y ayuda. En el centro, el número a todo el ancho. Abajo, fijos y al alcance del pulgar, Iniciar/Pausar y los pasos − y +, y debajo Reset, Blackout y Salidas. Ajustes y Sesiones se abren como hojas que suben desde abajo.
+- **Móvil en horizontal** — modo ponente: solo el número y la barra, lo más grandes posible. Un toque muestra los controles durante 5 segundos; ese primer toque no edita ni pulsa nada. Mientras escribes un mensaje o tienes un menú abierto, los controles no se ocultan.
+- **Tablet** — la misma interfaz que en el ordenador, con botones táctiles de 44 px como mínimo.
+
+Las vistas Escenario y Audience se sincronizan a través del navegador, así que un móvil **no** controla las vistas abiertas en otro ordenador. En el móvil, Tatimer funciona como temporizador completo en el propio dispositivo: para el atril, para el ponente o para una sala pequeña.
 
 ---
 
@@ -464,6 +478,7 @@ Standalone timer with session management (speakers, times and talk titles) and i
 - [🖥️ Additional views](#️-additional-views)
 - [📋 Sessions panel](#-sessions-panel)
 - [🎛️ On-screen controls](#️-on-screen-controls)
+- [📱 Phone and tablet](#-phone-and-tablet)
 - [⌨️ Keyboard shortcuts](#️-keyboard-shortcuts)
 - [⏲️ Modes](#️-modes)
 - [📊 Progress bar](#-progress-bar)
@@ -498,6 +513,7 @@ It is available online with no installation, and it also works by downloading `i
 - 💬 **Messages to the speaker** shown on screen in real time, also visible in the Stage view.
 - 🕐 **Current-time clock** in the Stage view, switchable from the operator.
 - 🎯 **Show-focused interface** — only the number and the show controls are on screen; configuration lives in Settings (`G`), the mode in a menu above the number and the views under **Outputs**.
+- 📱 **Phone and tablet version** — in portrait, large controls at the bottom within thumb reach; in landscape, speaker mode with only the number (a tap shows the controls).
 - 🧹 **Clean mode** — only the counter and the progress bar at maximum size.
 - 📐 **Clock fitted to the window** — the number grows or shrinks with the window size, without covering the alerts panel.
 - ⚙️ **Configurable adjustment steps** — choose how many seconds the `+` and `−` buttons add and subtract (default +1 min and −30 sec).
@@ -634,6 +650,18 @@ Full backup (what `⬇ Backup` generates), with several sessions inside:
 ```
 
 `↑ JSON` accepts either of the two formats above, an array of sessions without the backup wrapper, or a flat array of speakers without the session wrapper (legacy format). Import always **adds** new sessions — it never overwrites what you already have.
+
+---
+
+## 📱 Phone and tablet
+
+Tatimer adapts to the screen with nothing to install:
+
+- **Phone in portrait** — at the top, *Sessions*, clean mode, Settings and help. In the centre, the number at full width. At the bottom, fixed and within thumb reach, Start/Pause and the − and + steps, with Reset, Blackout and Outputs below. Settings and Sessions open as sheets that slide up from the bottom.
+- **Phone in landscape** — speaker mode: only the number and the bar, as large as possible. A tap shows the controls for 5 seconds; that first tap does not edit or press anything. The controls stay visible while you type a message or have a menu open.
+- **Tablet** — the same interface as on a computer, with touch buttons of at least 44 px.
+
+The Stage and Audience views sync through the browser, so a phone does **not** control views open on another computer. On a phone, Tatimer works as a complete timer on the device itself: for the lectern, for the speaker or for a small room.
 
 ---
 

@@ -1973,6 +1973,114 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
   #outputs-menu { flex-wrap: wrap; max-width: calc(100vw - 2rem); }
   #controls .step-btn { min-width: 4.5rem; }
 }
+
+/* ══ FASE 2 · Móvil y tablet ═══════════════════════════════════════ */
+
+/* Objetivos táctiles de 44 px en cualquier pantalla táctil */
+@media (pointer: coarse) {
+  #controls button, .btn-view, #btn-settings, #btn-help, #btn-clean, #btn-settings-close,
+  #mode-label, #message-area button, #message-input { min-height: 44px; }
+  #btn-clean { min-width: 44px; }
+}
+
+/* ── Móvil vertical ── */
+@media (max-width: 500px) {
+  body { padding: 0 !important; overflow-y: auto; }
+
+  /* Barra superior: Sesiones a la izquierda; modo limpio, Ajustes y ayuda a la derecha */
+  #btn-sessions, body:not(.zz) #btn-sessions, body:not(.zz) #btn-sessions:hover, body:not(.zz) #btn-sessions:active,
+  #btn-sessions.open, body:not(.zz) #btn-sessions.open, body:not(.zz) #btn-sessions.open:hover, body:not(.zz) #btn-sessions.open:active {
+    top: calc(var(--safe-t) + 0.6rem); left: calc(var(--safe-l) + 0.6rem); transform: none !important;
+    width: auto; height: 44px; padding: 0 0.9rem; border: 1px solid var(--border); border-radius: 6px;
+  }
+  body:not(.zz) #btn-sessions { border: 2px solid var(--ink); }
+  #btn-sessions-label { transform: none; letter-spacing: 0.1em; }
+  #panel-right, body:not(.zz) #panel-right {
+    position: fixed; top: calc(var(--safe-t) + 0.6rem); right: calc(var(--safe-r) + 0.6rem + 44px + 0.4rem);
+    padding: 0; border: none !important; z-index: 300; background: none;
+  }
+  #btn-settings span { display: none; }
+  #btn-settings, #btn-help { min-width: 44px; min-height: 44px; justify-content: center; }
+  #btn-clean { top: calc(var(--safe-t) + 0.6rem); bottom: auto; right: calc(var(--safe-r) + 0.6rem); width: 44px; height: 44px; }
+
+  /* Centro: número arriba, sitio para la barra superior y para los controles de abajo */
+  #center { min-height: 100dvh; height: auto; justify-content: flex-start;
+    padding: calc(var(--safe-t) + 4.6rem) 0.8rem calc(var(--safe-b) + 9.5rem); }
+  #mode-wrap { margin-bottom: 0.6rem; }
+  #status { font-size: 0.6rem; letter-spacing: 0.12em; text-align: center; padding: 0 0.5rem; }
+  #message-area { width: 100%; flex-wrap: nowrap; margin-top: 1rem; }
+  #message-input { flex: 1; min-width: 0; }
+
+  /* Controles fijos abajo, al alcance del pulgar */
+  #controls { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 250;
+    padding: 0.7rem calc(var(--safe-r) + 0.6rem) calc(var(--safe-b) + 0.7rem) calc(var(--safe-l) + 0.6rem);
+    background: var(--surface); border-top: 1px solid var(--border); gap: 0.6rem; }
+  body:not(.zz) #controls { border-top: 2px solid var(--ink); }
+  #controls-main { width: 100%; gap: 0.5rem; }
+  #controls #btn-startstop, #controls #btn-pause { flex: 1; min-width: 0; min-height: 56px; font-size: 1rem; }
+  #controls .step-btn { flex: 0 0 auto; min-width: 5rem; min-height: 56px; }
+  #controls-secondary { width: 100%; gap: 0.5rem; justify-content: space-between; }
+  #controls-secondary > button, #controls-secondary #btn-outputs { flex: 1; min-height: 44px; font-size: 0.65rem; opacity: 1; }
+  #controls-secondary #outputs-wrap { flex: 1; display: flex; }
+  #controls-secondary #btn-outputs { width: 100%; }
+  #controls-secondary #outputs-menu, #outputs-menu { right: 0; bottom: calc(100% + 0.6rem); flex-wrap: nowrap; max-width: calc(100vw - 1.2rem); }
+  #view-buttons { display: none; }
+
+  /* Ajustes y Sesiones: hojas que suben desde abajo */
+  #settings-panel, body:not(.zz) #settings-panel {
+    top: auto; left: 0; right: 0; width: 100%; max-height: 85dvh; border-left: none;
+    border-top: 1px solid var(--border); border-radius: 14px 14px 0 0;
+    transform: translateY(calc(100% + 24px));
+  }
+  body:not(.zz) #settings-panel { border-top: 2px solid var(--ink); }
+  #settings-panel.open, body:not(.zz) #settings-panel.open { transform: translateY(0); box-shadow: 0 -10px 30px rgba(0,0,0,0.5); }
+  #settings-panel #credit { margin-top: 0.4rem; }
+  #sessions-panel, body:not(.zz) #sessions-panel {
+    top: auto; left: 0; right: 0; width: 100%; height: 86dvh; padding-left: 0;
+    border-right: none; border-top: 1px solid var(--border); border-radius: 14px 14px 0 0;
+    transform: translateY(calc(100% + 24px)) !important;
+  }
+  body:not(.zz) #sessions-panel { border-top: 2px solid var(--ink); }
+  #sessions-panel.open, body:not(.zz) #sessions-panel.open { transform: translateY(0) !important; box-shadow: 0 -10px 30px rgba(0,0,0,0.5); }
+
+  /* Modo limpio: solo número, barra y el botón para salir */
+  body.clean #center { padding: 1rem; justify-content: center; }
+}
+
+/* ── Móvil horizontal: modo ponente (un toque muestra los controles) ── */
+@media (orientation: landscape) and (max-height: 500px) {
+  body { overflow: hidden; padding: 0 !important; }
+  #center { height: 100dvh; justify-content: center; padding: 0.5rem 1rem; }
+  #mode-wrap { position: fixed; top: calc(var(--safe-t) + 0.9rem); left: 50%; transform: translateX(-50%); width: auto; margin: 0; z-index: 240; }
+  #progress-track { margin-top: 0.6rem; }
+  #status { display: none; }
+  #controls { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 250; }
+  #message-area { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-b) + 4.2rem); margin: 0; z-index: 251; }
+
+  body:not(.peek) #mode-wrap, body:not(.peek) #status, body:not(.peek) #controls,
+  body:not(.peek) #message-area, body:not(.peek) #panel-right, body:not(.peek) #btn-sessions,
+  body:not(.peek) #view-buttons { visibility: hidden; }
+  body:not(.peek):not(.clean) #btn-clean { visibility: hidden; }
+
+  body.peek #controls {
+    flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.5rem;
+    padding: 0.5rem calc(var(--safe-r) + 4rem) calc(var(--safe-b) + 0.5rem) calc(var(--safe-l) + 4rem);
+    background: var(--surface); border-top: 1px solid var(--border); }
+  body:not(.zz).peek #controls { border-top: 2px solid var(--ink); }
+  body.peek #message-area { width: min(560px, 70vw); flex-wrap: nowrap; }
+  body.peek #message-input { flex: 1; min-width: 0; }
+  body.peek #status { display: none; }
+  #btn-sessions, body:not(.zz) #btn-sessions, body:not(.zz) #btn-sessions:hover, body:not(.zz) #btn-sessions:active {
+    top: calc(var(--safe-t) + 0.5rem); transform: none !important; height: 44px; width: auto; padding: 0 0.8rem;
+    left: calc(var(--safe-l) + 0.5rem); border-radius: 6px; }
+  #btn-sessions-label { transform: none; }
+  #panel-right { padding: calc(var(--safe-t) + 0.5rem) 0 0 0; right: calc(var(--safe-r) + 0.5rem + 44px + 0.4rem); }
+  #btn-settings span { display: none; }
+  #btn-clean { top: calc(var(--safe-t) + 0.5rem); bottom: auto; right: calc(var(--safe-r) + 0.5rem); width: 44px; height: 44px; }
+  #view-buttons { top: calc(var(--safe-t) + 0.5rem); bottom: auto; right: calc(var(--safe-r) + 0.5rem + 3 * 44px + 1.3rem); }
+  #outputs-menu { top: calc(100% + 0.5rem); bottom: auto; }
+  #esc-options-popover { top: calc(100% + 0.5rem); bottom: auto; }
+}
 </style>
 </head>
 <body>
@@ -3220,7 +3328,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     const textW = range.getBoundingClientRect().width;
     if (textW > 0) {
       const maxW = window.innerWidth * (cleanMode ? 0.96 : 0.88);
-      const maxH = window.innerHeight * (cleanMode ? 0.9  : 0.5);
+      const maxH = window.innerHeight * (cleanMode ? 0.9 : (isPhoneLandscape() ? 0.72 : 0.5));
       const px = Math.min(100 * maxW / textW, maxH / 0.9); // 0.9 = line-height
       const size = Math.max(24, Math.min(px, 1400)) + 'px';
       targets.forEach(el => { el.style.fontSize = size; });
@@ -3287,6 +3395,51 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     if (b.id !== 'btn-untiltime') setMenu('mode-menu', 'mode-label', false);
     else setTimeout(() => document.getElementById('input-target-time').focus(), 30);
   }));
+
+  // ── Fase 2: móvil ─────────────────────────────────────
+  const MQ_PHONE_PORTRAIT  = window.matchMedia('(max-width: 500px)');
+  const MQ_PHONE_LANDSCAPE = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
+  function isPhoneLandscape() { return MQ_PHONE_LANDSCAPE.matches; }
+
+  // En móvil vertical, "Salidas" va en la fila de abajo, junto a Reset y Blackout
+  function placeOutputs() {
+    const wrap = document.getElementById('outputs-wrap');
+    const target = MQ_PHONE_PORTRAIT.matches
+      ? document.getElementById('controls-secondary')
+      : document.getElementById('view-buttons');
+    if (wrap && target && wrap.parentElement !== target) target.appendChild(wrap);
+  }
+
+  // Móvil horizontal: modo ponente. Solo número y barra; un toque muestra
+  // los controles unos segundos.
+  let peekTimer = null;
+  function hidePeekSoon() {
+    clearTimeout(peekTimer);
+    peekTimer = setTimeout(() => {
+      const busy = settingsOpen || sessionsPanelOpen
+        || document.querySelector('#mode-menu.show, #outputs-menu.show, #esc-options-popover.show')
+        || ['INPUT','TEXTAREA','SELECT'].includes((document.activeElement || {}).tagName);
+      if (busy) { hidePeekSoon(); return; }
+      document.body.classList.remove('peek');
+    }, 5000);
+  }
+  document.addEventListener('click', (e) => {
+    if (!isPhoneLandscape() || cleanMode || blackoutOn) return;
+    if (!document.body.classList.contains('peek')) {
+      // El primer toque solo muestra los controles; no edita ni pulsa nada
+      e.preventDefault(); e.stopPropagation();
+      document.body.classList.add('peek');
+    }
+    hidePeekSoon();
+  }, true);
+  document.addEventListener('input', () => { if (document.body.classList.contains('peek')) hidePeekSoon(); }, true);
+  function onPhoneLayoutChange() {
+    placeOutputs();
+    if (!isPhoneLandscape()) document.body.classList.remove('peek');
+    setTimeout(fitDisplay, 60);
+  }
+  (MQ_PHONE_PORTRAIT.addEventListener ? MQ_PHONE_PORTRAIT.addEventListener('change', onPhoneLayoutChange) : MQ_PHONE_PORTRAIT.addListener(onPhoneLayoutChange));
+  (MQ_PHONE_LANDSCAPE.addEventListener ? MQ_PHONE_LANDSCAPE.addEventListener('change', onPhoneLayoutChange) : MQ_PHONE_LANDSCAPE.addListener(onPhoneLayoutChange));
 
   function addMinute() {
     if (mode === 'countdown' || mode === 'untiltime') {
@@ -4436,6 +4589,7 @@ body.clean #mode-menu, body.clean #outputs-menu { display: none !important; }
     .observe(display, { childList: true, characterData: true, subtree: true });
   window.addEventListener('resize', fitDisplay);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDisplay);
+  placeOutputs();
   fitDisplay();
 
   document.getElementById('color-warning').addEventListener('input', (e) => saveAlertColor('warning', e.target.value));
